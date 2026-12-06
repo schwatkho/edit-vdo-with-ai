@@ -1,0 +1,14 @@
+/* popcont CI typography (from popcont-video-kit)
+   Heading    : Thai FC Iconic Bold    + English Space Grotesk Bold     → PopHead
+   Subheading : Thai FC Iconic Medium  + English Space Grotesk Medium   → PopSub
+   Body       : Thai FC Iconic Light   + English DM Sans Regular        → PopBody
+   Strong     : Thai FC Iconic Medium  + English DM Sans SemiBold       → PopBodyStrong
+*/
+@font-face{font-family:'PopHead';src:url('fonts/SpaceGrotesk-Bold.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-0E00,U+0E80-FFFF;}
+@font-face{font-family:'PopHead';src:url('fonts/FCIconic-Bold.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0E01-0E7F;}
+@font-face{font-family:'PopSub';src:url('fonts/SpaceGrotesk-Medium.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-0E00,U+0E80-FFFF;}
+@font-face{font-family:'PopSub';src:url('fonts/FCIconic-Medium.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0E01-0E7F;}
+@font-face{font-family:'PopBody';src:url('fonts/DMSans-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-0E00,U+0E80-FFFF;}
+@font-face{font-family:'PopBody';src:url('fonts/FCIconic-Light.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0E01-0E7F;}
+@font-face{font-family:'PopBodyStrong';src:url('fonts/DMSans-SemiBold.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-0E00,U+0E80-FFFF;}
+@font-face{font-family:'PopBodyStrong';src:url('fonts/FCIconic-Medium.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0E01-0E7F;}

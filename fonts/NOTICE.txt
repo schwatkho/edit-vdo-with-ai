@@ -1,0 +1,6 @@
+Space Grotesk and DM Sans are licensed under the SIL Open Font License 1.1.
+See OFL.txt in this folder.
+
+FC Iconic is a Fontcraft typeface licensed to popcont / Sixsheet Tech
+and is included here for this class site. All rights reserved by the licensor
+except as permitted by that license.

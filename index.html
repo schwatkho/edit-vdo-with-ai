@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit VDO with AI: From Zero to Your Own Style</title>
+  <meta name="description" content="คลาส AI for Production Editor · Claude Code + HyperFrames — คู่มือทำตามทีละขั้นสำหรับคนที่ยังใหม่กับ AI และไม่ได้เขียนโค้ด เริ่มจากศูนย์จนจบด้วยสไตล์ตัดต่อของตัวเองที่เก็บเป็น skill ใช้ซ้ำได้ สำหรับปลายทางไหนก็ได้ (YouTube, งานองค์กร, TikTok, Reels, ฟีด)">
+  <meta name="theme-color" content="#FE5E15">
+  <meta property="og:title" content="Edit VDO with AI: From Zero to Your Own Style">
+  <meta property="og:description" content="คลาส AI for Production Editor · Claude Code + HyperFrames — คู่มือทำตามทีละขั้นสำหรับคนที่ยังใหม่กับ AI และไม่ได้เขียนโค้ด เริ่มจากศูนย์จนจบด้วยสไตล์ตัดต่อของตัวเองที่เก็บเป็น skill ใช้ซ้ำได้ สำหรับปลายทางไหนก็ได้ (YouTube, งานองค์กร, TikTok, Reels, ฟีด)">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("edit-vdo-theme");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("light", !dark);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">ข้ามไปเนื้อหา</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="https://popcont.ai" rel="noopener noreferrer" target="_blank">
+        <img class="brand__logo brand__logo--black" src="assets/logo-black.png" alt="popcont">
+        <img class="brand__logo brand__logo--white" src="assets/logo-white.png" alt="popcont">
+        <span class="brand__name">popcont.ai<span>คลาสตัดต่อ</span></span>
+      </a>
+      <div class="header-spacer"></div>
+      <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc" title="สารบัญ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="สลับโหมดสี" title="โหมดมืด">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.2 6.2l1.4 1.4M16.4 16.4l1.4 1.4M6.2 17.8l1.4-1.4M16.4 7.6l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero__inner">
+      <div>
+        <div class="kicker">AI for Production Editor · Claude Code + HyperFrames</div>
+        <h1>Edit VDO with AI: From Zero to Your Own Style</h1>
+        <p class="lede">คลาส AI for Production Editor · Claude Code + HyperFrames — คู่มือทำตามทีละขั้นสำหรับคนที่ยังใหม่กับ AI และไม่ได้เขียนโค้ด เริ่มจากศูนย์จนจบด้วยสไตล์ตัดต่อของตัวเองที่เก็บเป็น skill ใช้ซ้ำได้ สำหรับปลายทางไหนก็ได้ (YouTube, งานองค์กร, TikTok, Reels, ฟีด)</p>
+        <dl class="props">
+<div class="prop"><dt>คลาส</dt><dd>Edit VDO with AI: From Zero to Your Own Style</dd></div>
+<div class="prop"><dt>บทบาท</dt><dd>AI for Production Editor</dd></div>
+<div class="prop"><dt>เครื่องมือ</dt><dd>Claude Code + HyperFrames</dd></div>
+</dl>
+      </div>
+      <img class="hero__mascot" src="assets/mascot-orange.png" alt="" width="200" height="196">
+    </div>
+  </section>
+
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+  <div class="layout">
+    <nav id="toc" class="toc" aria-label="สารบัญ"><h2>สารบัญ</h2><ol>
+<li><a href="#intro">จากศูนย์ถึงสไตล์ของตัวเอง</a></li>
+<li><a href="#setup">บทที่ 1 เตรียมเครื่อง</a></li>
+<li><a href="#skills">บทที่ 2 ติดตั้ง HyperFrames และ skill</a></li>
+<li><a href="#drive">บทที่ 3 เตรียมคลิปใน Google Drive</a></li>
+<li class="depth-1"><a href="#specs">เลือกสเปกตามปลายทาง</a></li>
+<li class="depth-1"><a href="#limits">ข้อจำกัดของคลิปและคำแนะนำ</a></li>
+<li><a href="#first-cut">บทที่ 4 ตัดเวอร์ชันแรก</a></li>
+<li><a href="#transcript">บทที่ 5 ถอดเสียงด้วย Whisper</a></li>
+<li><a href="#script">บทที่ 6 เขียนบทโดยใช้เสียงเป็นแกน</a></li>
+<li><a href="#explainer">บทที่ 7 ทำ explainer และเวอร์ชัน 2 จากคลิปตัวอย่าง</a></li>
+<li><a href="#grade">บทที่ 8 ปรับโทนด้วย /media-use</a></li>
+<li><a href="#editor">บทที่ 9 แก้เองใน HyperFrames editor</a></li>
+<li><a href="#mistakes">บทที่ 10 ข้อผิดพลาดที่พบบ่อย</a></li>
+<li><a href="#render">บทที่ 11 Render และเช็กลิสต์ก่อนส่งงาน</a></li>
+<li><a href="#make-skill">บทที่ 12 เก็บสไตล์ของตัวเองเป็น skill</a></li>
+</ol></nav>
+    <main id="content" class="content">
+      <article class="chapter" id="intro"><h2>จากศูนย์ถึงสไตล์ของตัวเอง</h2><p>คลาสนี้ชื่อ Edit VDO with AI: From Zero to Your Own Style สอนบทบาท AI for Production Editor ด้วย Claude Code และ HyperFrames เส้นทางชัดเจน: เริ่มจากศูนย์ (เตรียมเครื่องและเครื่องมือที่ยังไม่เคยใช้) ตัดวิดีโอจริงทีละขั้น จนจบด้วยการเก็บสไตล์ที่คุณชอบเป็น skill ของตัวเอง เพื่อใช้ซ้ำได้โดยไม่ต้องอธิบายใหม่ทุกครั้ง</p>
+<p>คุณจะเอาคลิปดิบมาให้ AI ตัดเป็นวิดีโอที่มีซับ กราฟิก เอฟเฟกต์เสียง และโทนสี โดยไม่ต้องเปิดโปรแกรมตัดต่อเองตั้งแต่ต้น หน้าที่ของคุณคือกำหนดปลายทางและสไตล์ ดูผล แล้วสั่งแก้เป็นภาษาพูด ปลายทางจะเป็น YouTube งานองค์กร TikTok Reels หรือฟีดก็ใช้ขั้นตอนเดียวกัน ต่างกันที่สเปกที่เลือก</p>
+<p>ตัวอย่างจริงตลอดคลาสนี้มาจากงานที่ตัดเป็นคลิปแนวตั้งสำหรับ TikTok จากคลิปมือถือของงานสัมมนา TikTok จึงเป็นแค่หนึ่งในตัวอย่างปลายทาง ไม่ใช่เงื่อนไขของวิธีนี้ เครื่องมือหลักมีสองอย่าง: Claude Code เป็นผู้ช่วยที่คุณพิมพ์คุยด้วย และ HyperFrames เป็นโปรแกรมทำวิดีโอแบบโอเพนซอร์สของ HeyGen ที่เก็บงานเป็นโปรเจกต์ แล้ว render เป็น MP4 ในเครื่องคุณ การ render บนเครื่องตัวเองฟรีและไม่ต้องมีบัญชี</p>
+<p>เส้นทางทั้งหมดในคลาสนี้:</p>
+<ol class="num-list">
+<li><span class="n" aria-hidden="true">1</span><div class="item">เตรียมเครื่องและติดตั้งเครื่องมือพื้นฐาน</div></li>
+<li><span class="n" aria-hidden="true">2</span><div class="item">ติดตั้ง HyperFrames และ skill ที่ AI ต้องใช้</div></li>
+<li><span class="n" aria-hidden="true">3</span><div class="item">เอาคลิปไปไว้ใน Google Drive แล้วให้ Claude Code เห็นโฟลเดอร์ พร้อมเลือกสเปกตามปลายทาง</div></li>
+<li><span class="n" aria-hidden="true">4</span><div class="item">ให้ AI ตัดเวอร์ชันแรก</div></li>
+<li><span class="n" aria-hidden="true">5</span><div class="item">ถอดเสียงทุกคลิปเป็นข้อความ</div></li>
+<li><span class="n" aria-hidden="true">6</span><div class="item">เขียนบทโดยใช้เสียงจริงเป็นแกน</div></li>
+<li><span class="n" aria-hidden="true">7</span><div class="item">ทำ explainer เวอร์ชันแรก และเวอร์ชันสองตามคลิปตัวอย่าง</div></li>
+<li><span class="n" aria-hidden="true">8</span><div class="item">ปรับโทนสีด้วย skill ที่ถูกต้อง</div></li>
+<li><span class="n" aria-hidden="true">9</span><div class="item">แก้เองใน editor บน browser</div></li>
+<li><span class="n" aria-hidden="true">10</span><div class="item">รู้ข้อผิดพลาดที่พบบ่อย</div></li>
+<li><span class="n" aria-hidden="true">11</span><div class="item">render และเช็กก่อนส่งงาน</div></li>
+<li><span class="n" aria-hidden="true">12</span><div class="item">เก็บสไตล์ของตัวเองเป็น skill ไว้ใช้ซ้ำ</div></li>
+</ol>
+<dl class="props props--inline">
+<div class="prop"><dt>Claude Code</dt><dd>ผู้ช่วย AI ที่สั่งงานด้วยภาษาพูด และสั่งโปรแกรมอื่นแทนเรา</dd></div>
+<div class="prop"><dt>HyperFrames</dt><dd>โปรแกรมทำวิดีโอจาก HTML ฟรี (Apache 2.0) ตัดต่อ ใส่ตัวหนังสือ ปรับสี และ render เป็น MP4</dd></div>
+<div class="prop"><dt>Skill</dt><dd>ชุดคู่มือที่สอน AI ว่าต้องทำงานกับ HyperFrames อย่างไรให้ถูกวิธี</dd></div>
+<div class="prop"><dt>Composition</dt><dd>หนึ่งชั้นของวิดีโอในโปรเจกต์ เช่น ชั้นซับ ชั้นกราฟิก</dd></div>
+<div class="prop"><dt>Render</dt><dd>การสร้างไฟล์ MP4 สุดท้ายจากโปรเจกต์</dd></div>
+<div class="prop"><dt>Prompt</dt><dd>ข้อความที่เราพิมพ์สั่ง AI</dd></div>
+</dl></article>
+<article class="chapter" id="setup"><h2>บทที่ 1 เตรียมเครื่อง</h2><p>ทำบทนี้ครั้งเดียวต่อเครื่อง ตัวอย่างในบทเรียนใช้ Mac ส่วน Windows ใช้หลักเดียวกันแต่คำสั่งติดตั้งบางตัวต่างกัน</p>
+<ol class="steps">
+<li><span class="step__n" aria-hidden="true">1</span><div><div class="step__title">ติดตั้ง Claude Code แล้วล็อกอิน</div><div class="step__detail">ดูวิธีที่ <a href="https://code.claude.com/docs" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs</a> ต้องมีแพ็กเกจ Claude ที่ใช้ Claude Code ได้ ทุกครั้งที่ AI จะรันคำสั่ง แอปจะถามก่อน ให้อ่านว่ามันจะทำอะไรแล้วค่อยกดอนุญาต</div></div></li>
+<li><span class="step__n" aria-hidden="true">2</span><div><div class="step__title">ติดตั้ง Node.js เวอร์ชัน 22.19 ขึ้นไป (มาพร้อม npm)</div><div class="step__detail">ดาวน์โหลดที่ <a href="https://nodejs.org" rel="noopener noreferrer" target="_blank">https://nodejs.org</a> แล้วเช็กด้วย <code>node -v</code> ต้องขึ้น v22.19 หรือสูงกว่า</div></div></li>
+<li><span class="step__n" aria-hidden="true">3</span><div><div class="step__title">ติดตั้ง FFmpeg</div><div class="step__detail">ใช้สำหรับ render MP4 บน Mac พิมพ์ <code>brew install ffmpeg</code> (ต้องมี Homebrew) หรือดูตัวติดตั้งอื่นที่ <a href="https://ffmpeg.org/download.html" rel="noopener noreferrer" target="_blank">https://ffmpeg.org/download.html</a></div></div></li>
+<li><span class="step__n" aria-hidden="true">4</span><div><div class="step__title">ติดตั้ง Claude in Chrome (ใช้ในบทที่ 7)</div><div class="step__detail">ส่วนเสริมของ Chrome ให้ AI เปิดดูคลิปตัวอย่างบนเว็บได้ ล็อกอินบัญชี Claude เดียวกัน ดูที่ <a href="https://claude.ai/chrome" rel="noopener noreferrer" target="_blank">https://claude.ai/chrome</a></div></div></li>
+<li><span class="step__n" aria-hidden="true">5</span><div><div class="step__title">เช็กความพร้อมด้วย doctor</div><div class="step__detail">พิมพ์ <code>npx hyperframes doctor</code> ใน Terminal มันจะรายงานสิ่งที่ขาด เช่น FFmpeg หรือ Node เวอร์ชันเก่า แก้ตามที่มันบอกจนผ่าน</div></div></li>
+</ol>
+<p>เรื่องการถอดเสียง (บทที่ 5) ไม่ต้องติดตั้งเองตอนนี้ เราจะสั่งให้ AI ติดตั้งและเลือกโมเดลให้ หรือใช้คำสั่งถอดเสียงที่มากับ HyperFrames</p>
+<p>แบบฝึกบทที่ 1: รัน <code>npx hyperframes doctor</code> ให้ผ่านทุกข้อ แล้วถ่ายภาพหน้าจอเก็บไว้</p></article>
+<article class="chapter" id="skills"><h2>บทที่ 2 ติดตั้ง HyperFrames และ skill</h2><p>HyperFrames ไม่ต้องติดตั้งเป็นโปรแกรม รันผ่านคำสั่ง <code>npx hyperframes ...</code> และ Node.js จะโหลดตัวล่าสุดให้เองตอนใช้ครั้งแรก แต่ skill ของมันต้องติดตั้งเพิ่ม ถ้าไม่มี skill AI จะไม่รู้กติกาที่ถูกต้องของ HyperFrames และต้องเดาเอาเอง</p>
+<p>ตัวอย่างจริง: ตอนทำคลิปเวอร์ชันสอง เครื่องยังไม่มี skill <code>/media-use</code> AI เลยปรับสีด้วยการเขียนโค้ด CSS เอง ซึ่งไม่ใช่วิธีที่ HyperFrames แนะนำ พอติดตั้ง skill แล้วสั่งใหม่ AI ใช้ preset มาตรฐาน และปรับต่อใน editor ได้</p>
+<div class="link-cards">
+<a class="link-card" href="https://github.com/heygen-com/hyperframes" rel="noopener noreferrer" target="_blank"><span class="site">github.com</span><span class="title">HyperFrames บน GitHub</span></a>
+<a class="link-card" href="https://hyperframes.heygen.com" rel="noopener noreferrer" target="_blank"><span class="site">hyperframes.heygen.com</span><span class="title">เว็บและเอกสาร HyperFrames</span></a>
+<a class="link-card" href="https://hyperframes.heygen.com/llms.txt" rel="noopener noreferrer" target="_blank"><span class="site">hyperframes.heygen.com</span><span class="title">ดัชนีเอกสารสำหรับ AI (llms.txt)</span></a>
+<a class="link-card" href="https://hyperframes.heygen.com/guides/with-claude-code.md" rel="noopener noreferrer" target="_blank"><span class="site">hyperframes.heygen.com</span><span class="title">ทำวิดีโอด้วย Claude Code</span></a>
+<a class="link-card" href="https://hyperframes.heygen.com/guides/skills.md" rel="noopener noreferrer" target="_blank"><span class="site">hyperframes.heygen.com</span><span class="title">ติดตั้งและอัปเดต skill</span></a>
+</div>
+<section class="subchapter"><h3>วิธีที่ 1 ติดตั้ง skill (ทางหลักของบทเรียนนี้)</h3><p>เปิด Terminal (หรือแท็บ Terminal ในแอป Claude) แล้วพิมพ์:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx hyperframes skills update</code></pre></div>
+<p>คำสั่งนี้ติดตั้งชุดหลักให้ใช้ได้ทุกโปรเจกต์ในเครื่อง (ลงที่ <code>~/.claude/skills</code>) ทางเลือกอีกแบบคือรันในโฟลเดอร์โปรเจกต์ แล้วเลือก Core Skills ในตัวเลือกที่ขึ้นมา:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx skills add heygen-com/hyperframes</code></pre></div>
+<aside class="callout" role="note"><div class="callout__icon" aria-hidden="true">!</div><p class="callout__lead">ถ้าเจอคำถาม Ok to proceed? (y)</p><p>ครั้งแรก npx จะขอโหลดตัวติดตั้งก่อน โดยถามว่า Ok to proceed? (y) ให้พิมพ์ y แล้วกด Enter ถ้าให้ Claude Code รันคำสั่งนี้ให้ในพื้นหลัง คำสั่งจะค้างรอคำตอบอยู่ ต้องไปพิมพ์ y ในแท็บ Terminal เอง</p></aside></section>
+<section class="subchapter"><h3>วิธีที่ 2 ปลั๊กอินของ Claude Code (ทางเลือก)</h3><div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</code></pre></div>
+<p>จากนั้นเปิด session ใหม่ หรือพิมพ์ <code>/reload-plugins</code> ใน session เดิม ถ้าใช้ปลั๊กอิน ชื่อ skill หลักจะเป็น <code>/hyperframes:hyperframes</code> ส่วนแบบติดตั้ง skill เดี่ยวจะเป็น <code>/hyperframes</code> ถ้าจะให้อัปเดตเอง พิมพ์ <code>/plugin</code> แล้วเปิด Marketplaces เลือก hyperframes และกด Enable auto-update</p></section>
+<section class="subchapter"><h3>ชุดหลัก 4 ตัวและตัวที่ใช้เฉพาะกิจ</h3><div class="table-wrap"><table><thead><tr><th>Skill</th><th>ใช้ทำอะไร</th><th>ระดับ</th></tr></thead><tbody><tr><td>/hyperframes</td><td>กติกาหลักและขั้นตอนทำวิดีโอทุกแบบ (เล่าเรื่อง ซับ เสียง)</td><td>ชุดหลัก</td></tr><tr><td>/hyperframes-cli</td><td>วิธีใช้คำสั่ง check, snapshot, preview, render</td><td>ชุดหลัก</td></tr><tr><td>/hyperframes-registry</td><td>บล็อกสำเร็จรูปราว 450 แบบ เช่น ทรานซิชัน ตัวหนังสือเคลื่อนไหว ชาร์ต</td><td>ชุดหลัก</td></tr><tr><td>/media-use</td><td>ปรับโทนสี เพลงและเสียงประกอบ ถอดเสียง ตัดพื้นหลัง มิกซ์เสียง</td><td>ชุดหลัก</td></tr><tr><td>/reverse-any-video</td><td>แกะคลิปต้นแบบกลับมาเป็นโปรเจกต์ที่แก้ได้</td><td>ต้องใช้ HyperFrames Pro</td></tr><tr><td>/style-sampling</td><td>ทำคลิปใหม่ตามสไตล์สำเร็จรูป 5 แบบ</td><td>ต้องใช้ HyperFrames Pro</td></tr><tr><td>figma, slideshow, remotion-to-hyperframes</td><td>ดึงดีไซน์จาก Figma ทำสไลด์ แปลงงานจาก Remotion ฯลฯ</td><td>เสริม ติดตั้งเมื่อใช้</td></tr></tbody></table></div>
+<p>บทเรียนนี้ใช้แค่ชุดหลัก 4 ตัว ตัวเสริมติดตั้งทีละตัวเมื่อจำเป็น เช่น <code>npx hyperframes skills update slideshow</code></p></section>
+<section class="subchapter"><h3>เช็กว่าติดตั้งแล้ว</h3><div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx hyperframes skills check</code></pre></div>
+<ul class="bullets">
+<li>ถ้าขึ้นว่าขาดหรือเก่า ให้รัน <code>npx hyperframes skills update</code> อีกรอบ</li>
+<li>ถ้า Claude ยังมองไม่เห็น skill ให้เปิด session ใหม่ในแอป</li>
+<li>ทดสอบด้วยการพิมพ์ <code>/hyperframes</code> ใน Claude Code ถ้าขึ้นเป็นตัวเลือก แปลว่าติดตั้งแล้ว</li>
+<li>คำสั่ง <code>npx skills update heygen-com/hyperframes</code> มักใช้ไม่ได้ ให้ใช้ <code>npx hyperframes skills update</code> แทน</li>
+</ul></section>
+<p>แบบฝึกบทที่ 2: ติดตั้ง skill ชุดหลัก รัน <code>skills check</code> ให้ผ่าน แล้วถาม Claude Code ว่า “ตอนนี้คุณมี skill ของ HyperFrames อะไรบ้าง”</p></article>
+<article class="chapter" id="drive"><h2>บทที่ 3 เตรียมคลิปใน Google Drive</h2><p>สร้างโฟลเดอร์ใน Google Drive โยนคลิปดิบลงไป แล้วให้ Claude Code ทำงานในโฟลเดอร์นั้น ถ่ายจากมือถือแล้วอัปโหลดผ่านแอป Drive ได้เลย ไม่ต้องใช้สายโอนไฟล์</p>
+<ol class="steps">
+<li><span class="step__n" aria-hidden="true">1</span><div><div class="step__title">ติดตั้ง Google Drive for desktop แล้วล็อกอิน</div><div class="step__detail">ดาวน์โหลดที่ <a href="https://www.google.com/drive/download/" rel="noopener noreferrer" target="_blank">https://www.google.com/drive/download/</a> ไดรฟ์จะโผล่ใน Finder (Mac) หรือ File Explorer (Windows)</div></div></li>
+<li><span class="step__n" aria-hidden="true">2</span><div><div class="step__title">สร้างโฟลเดอร์ใหม่ใน My Drive ตั้งชื่อตามงาน</div><div class="step__detail">ชื่อไฟล์ข้างในไม่ต้องสวย AI จะดูเนื้อหาและตั้งชื่อใหม่ในโปรเจกต์เอง ถ้ามีคลิปที่อยากใช้แน่ ให้บอกใน prompt</div></div></li>
+<li><span class="step__n" aria-hidden="true">3</span><div><div class="step__title">โยนคลิปลงไป</div><div class="step__detail">ลากจากเครื่อง หรืออัปโหลดจากแอป Drive บนมือถือ เลือกเฉพาะช็อตที่ใช้ได้ก่อน (ดูข้อจำกัดด้านล่าง)</div></div></li>
+<li><span class="step__n" aria-hidden="true">4</span><div><div class="step__title">ทำให้ไฟล์อยู่ในเครื่องจริง</div><div class="step__detail">ถ้า Drive ตั้งเป็นโหมด Stream files ให้คลิกขวาที่โฟลเดอร์ แล้วเลือก Available offline (Windows จะอยู่ในเมนู Offline access) ถ้าเป็นโหมด Mirror files ไฟล์อยู่ในเครื่องอยู่แล้ว และเมนูนี้จะไม่ขึ้น</div></div></li>
+<li><span class="step__n" aria-hidden="true">5</span><div><div class="step__title">รอจนไอคอนซิงก์ขึ้นเครื่องหมายถูกครบทุกไฟล์</div><div class="step__detail">ถ้าเลือกไฟล์ทีเดียวเยอะเกินจะเจอ error เช่น too many open files ให้ทำทีละชุดเล็กๆ</div></div></li>
+<li><span class="step__n" aria-hidden="true">6</span><div><div class="step__title">ให้ Claude Code เห็นโฟลเดอร์นี้</div><div class="step__detail">ในแอป Claude แท็บ Code เลือกโฟลเดอร์เป็นโฟลเดอร์ทำงาน หรือลากโฟลเดอร์จาก Finder เข้าช่องแชทเพื่อให้ได้ path ของโฟลเดอร์ แล้วบอก Claude ว่า “ทำงานในโฟลเดอร์นี้”</div></div></li>
+</ol>
+<p>ทำไมต้อง Available offline: โหมด Stream เก็บไฟล์ไว้บนคลาวด์และโชว์แค่ชื่อ เวลา AI สั่งโปรแกรมอ่านไฟล์จะช้ามากหรืออ่านไม่ได้ และในโหมด Stream ต้องเปิดแอป Google Drive for desktop ค้างไว้ตลอดตอนทำงาน</p>
+<section class="subchapter" id="specs"><h3>เลือกสเปกตามปลายทาง</h3><p>ก่อนสั่ง AI ให้ตอบ 3 ข้อนี้ก่อน: วิดีโอไปลงที่ไหน ยาวเท่าไหร่เพราะอะไร และความดังเสียงเท่าไหร่ แล้วใส่คำตอบไว้ใน prompt ทุกครั้ง ตารางนี้เป็นแนวทางเริ่มต้น ให้เช็กสเปกล่าสุดของปลายทางจริงอีกที</p>
+<div class="table-wrap"><table><thead><tr><th>ปลายทาง</th><th>สัดส่วนภาพ</th><th>ขนาดที่ใช้บ่อย</th><th>ความยาวตามจุดประสงค์</th></tr></thead><tbody><tr><td>YouTube, งานองค์กร, เว็บไซต์, งานนำเสนอ</td><td>16:9 (แนวนอน)</td><td>1920×1080</td><td>ตามเนื้อหา เช่น 1–3 นาทีสำหรับ explainer หรือผลิตภัณฑ์ ยาวกว่านั้นถ้าเป็นบทเรียนหรือสัมภาษณ์</td></tr><tr><td>TikTok, Reels, Shorts</td><td>9:16 (แนวตั้ง)</td><td>1080×1920</td><td>สั้นและกระชับ ราว 15–60 วินาที (คลิปในเคสจริงยาวราว 40 วินาที)</td></tr><tr><td>ฟีด Instagram, Facebook</td><td>1:1 หรือ 4:5</td><td>1080×1080 หรือ 1080×1350</td><td>ราว 15–90 วินาที ตามแพลตฟอร์มและเป้าหมาย</td></tr><tr><td>งานโทรทัศน์หรืองานส่งออกอื่น</td><td>ตามสเปกที่ผู้รับกำหนด</td><td>ตามสเปกผู้รับ</td><td>ตามสเปกผู้รับ</td></tr></tbody></table></div>
+<p>ความดังเสียง: แพลตฟอร์มออนไลน์ส่วนใหญ่ใช้เป้าราว −14 LUFS เป็นจุดเริ่มต้นที่ปลอดภัย งานออกอากาศโทรทัศน์ใช้มาตรฐานต่างออกไป (เช่น EBU R128 ราว −23 LUFS ในยุโรป หรือ ATSC A/85 ราว −24 LKFS ในสหรัฐ) ให้ถามผู้รับงานเสมอ</p>
+<p>HyperFrames ทำได้ทุกสัดส่วน ตัวอย่างในเอกสารทางการแนะนำให้เลือก 16:9 สำหรับเดสก์ท็อปและ YouTube, 9:16 สำหรับ Reels และ Shorts, 4:5 สำหรับฟีด ถ้าถ่ายมาคนละสัดส่วนกับปลายทาง AI จะครอปกลางภาพ ถ่ายโดยคำนึงถึงปลายทางตั้งแต่แรกจะดีที่สุด</p></section>
+<section class="subchapter" id="limits"><h3>ข้อจำกัดของคลิปและคำแนะนำ</h3><div class="table-wrap"><table><thead><tr><th>เรื่อง</th><th>คำแนะนำ</th><th>ถ้าไม่ทำตาม</th></tr></thead><tbody><tr><td>ชนิดไฟล์</td><td>MP4 หรือ MOV จากมือถือหรือกล้องทั่วไป</td><td>ไฟล์แปลกต้องแปลงก่อน เสียเวลา</td></tr><tr><td>สัดส่วนภาพ</td><td>ถ่ายให้ตรงกับปลายทาง (ตารางด้านบน) หรือถ่ายให้เผื่อพื้นที่รอบตัวแบบไว้ครอป</td><td>ถ้าสัดส่วนไม่ตรง ภาพถูกครอปกลางภาพ คนที่อยู่ขอบอาจหลุดเฟรม</td></tr><tr><td>ความละเอียด</td><td>1080p พอสำหรับปลายทางออนไลน์ส่วนใหญ่ ใช้ 4K เมื่อปลายทางต้องการจริงๆ</td><td>4K ทำให้ render และถอดเสียงนานขึ้น ไฟล์ใหญ่กิน Drive</td></tr><tr><td>HDR</td><td>ปิด HDR ในกล้อง iPhone หรือบอก AI ให้แปลงเป็น SDR ก่อน</td><td>เครื่องมือปรับสีทำงานกับภาพ SDR ภาพ HDR สีอาจเพี้ยนหรือซีด</td></tr><tr><td>ความยาวและขนาดของคลิปดิบ</td><td>คัดช็อตที่ใช้ได้ก่อนโยน อย่าโยนทุกอย่างที่ถ่าย</td><td>ยิ่งยาวยิ่งถอดเสียงนาน และ AI ต้องดูคลิปเยอะขึ้น</td></tr><tr><td>ความยาวผลงาน</td><td>กำหนดตามจุดประสงค์และปลายทาง (ตารางด้านบน) แล้วบอก AI ตั้งแต่ต้น</td><td>ยาวเกินจุดประสงค์ คนดูหลุด หรือเกินลิมิตของแพลตฟอร์ม</td></tr><tr><td>คุณภาพเสียง</td><td>อัดใกล้ผู้พูดหรือใช้ไมค์ ถ้าจะใช้เสียงเป็นแกน</td><td>เสียงก้องหรืออัดจากที่นั่งไกลๆ ทำให้ Whisper ถอดเพี้ยนหนักและต้องเดาคำ</td></tr><tr><td>เพลงในคลิป</td><td>ระวังเพลงลิขสิทธิ์ที่ติดมากับเสียงที่อัด</td><td>แพลตฟอร์มอาจปิดเสียง ลดการมองเห็น หรือถอดคลิป</td></tr><tr><td>คนในภาพ</td><td>ขออนุญาตคนที่หน้าชัดก่อนเผยแพร่</td><td>การเบลอหน้าทำได้แต่ต้องทำแยกเป็นขั้นตอน ไม่ใช่อัตโนมัติ</td></tr><tr><td>ภาพเบลอหรือสั่น</td><td>บอก AI ให้ตัดช่วงนั้นทิ้ง</td><td>ภาพไม่คมทำให้ทั้งคลิปดูแย่</td></tr><tr><td>พื้นที่ Drive</td><td>บัญชีฟรีมี 15 GB รวมกับ Gmail และ Photos</td><td>คลิปความละเอียดสูงเต็มเร็ว และซิงก์ไม่ครบ AI จะอ่านไฟล์ไม่ได้</td></tr><tr><td>การซิงก์</td><td>รอเครื่องหมายถูกครบทุกไฟล์ เปิดแอป Drive ไว้ และทำทีละชุดเล็กๆ</td><td>AI อ่านไฟล์ครึ่งๆ กลางๆ หรืออ่านไม่ได้</td></tr></tbody></table></div></section>
+<p>แบบฝึกบทที่ 3: เลือกปลายทางของงานคุณ แล้วเขียนสเปกที่ต้องใช้ (สัดส่วน ขนาด ความยาว ความดัง) 1 บรรทัด จากนั้นสร้างโฟลเดอร์ โยนคลิป 5–8 ช็อต รอจนติ๊กเขียวครบ และสั่ง Claude Code ให้ลิสต์ไฟล์</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ทำงานในโฟลเดอร์นี้: [path ที่ได้จากการลากโฟลเดอร์]
+ช่วยลิสต์คลิปทุกไฟล์ ความยาว ความละเอียด แนวภาพ (ตั้ง/นอน) และมีเสียงหรือไม่
+บอกด้วยว่ามีไฟล์ไหนที่น่าจะมีปัญหา เช่น HDR หรือภาพเบลอ
+ปลายทางของงานนี้คือ [YouTube / งานองค์กร / TikTok / Reels / ฟีด] ดังนั้นสัดส่วนที่ต้องใช้คือ [16:9 / 9:16 / 4:5]</code></pre></div></article>
+<article class="chapter" id="first-cut"><h2>บทที่ 4 ตัดเวอร์ชันแรก</h2><p>เริ่มจากคำสั่งง่ายๆ ให้ AI ทำเวอร์ชันแรกแบบหยาบๆ ก่อน เพื่อให้เห็นว่ากระบวนการทั้งหมดทำงานได้ อย่าเพิ่งขอให้สวย</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ใช้ hyperframes ตัดวิดีโอในโฟลเดอร์นี้ให้หน่อย จะเอาไปลง [ปลายทาง เช่น YouTube / TikTok / งานองค์กร]</code></pre></div>
+<p>นี่คือประโยคจริงที่ใช้ในเคสต้นแบบ (ปลายทางเป็น TikTok) ถ้าอยากได้ผลตรงใจตั้งแต่รอบแรก ให้บอกสเปกเพิ่มเติมตามที่เลือกไว้ในบทที่ 3:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ใช้ /hyperframes ตัดวิดีโอในโฟลเดอร์นี้ให้หน่อย จะเอาไปลง [ปลายทาง]
+- สัดส่วน [16:9 / 9:16 / 4:5] ขนาด [1920x1080 / 1080x1920 / 1080x1350]
+- ความยาวไม่เกิน [จำนวนวินาทีหรือนาที]
+- อารมณ์ [เช่น จังหวะเร็ว สนุก / สุภาพเป็นทางการ]
+- ต้องมี [ช็อตที่ต้องมี เช่น ภาพหมู่ตอนจบ]
+- ถ้าช็อตไหนภาพเบลอให้ตัดทิ้ง</code></pre></div>
+<p>สิ่งที่ AI ทำ (ดูใน Terminal ของมันได้):</p>
+<ol class="num-list">
+<li><span class="n" aria-hidden="true">1</span><div class="item">อ่านข้อมูลทุกคลิป เช่น ความยาว ขนาด และมีเสียงหรือไม่</div></li>
+<li><span class="n" aria-hidden="true">2</span><div class="item">ดึงภาพนิ่งจากแต่ละคลิปมาดู เพื่อรู้ว่าช่วงไหนเป็นภาพอะไร</div></li>
+<li><span class="n" aria-hidden="true">3</span><div class="item">วางลำดับเรื่อง เลือกช่วงที่ดีที่สุดของแต่ละคลิป</div></li>
+<li><span class="n" aria-hidden="true">4</span><div class="item">สร้างโปรเจกต์ HyperFrames ใส่คลิป ตัวหนังสือ และการเปลี่ยนฉาก</div></li>
+<li><span class="n" aria-hidden="true">5</span><div class="item">ตรวจงานด้วย check และ snapshot แล้ว render เป็น MP4</div></li>
+</ol>
+<p>เมื่อได้ผลรอบแรก เปิดไฟล์ MP4 ดูแล้วสั่งแก้เป็นภาษาพูด เช่น “ช็อตที่สามยาวไป ตัดให้สั้นลง” หรือ “ตัวหนังสือบังหน้าคน ย้ายไปที่ว่าง” AI จะแก้เฉพาะจุดแล้ว render ใหม่ ไม่ต้องเริ่มใหม่ทั้งหมด</p>
+<p>แบบฝึกบทที่ 4: ได้ MP4 เวอร์ชันแรกในสัดส่วนที่ตรงกับปลายทาง แล้วสั่งแก้ 2 จุดจนพอใจ</p></article>
+<article class="chapter" id="transcript"><h2>บทที่ 5 ถอดเสียงด้วย Whisper</h2><p>Whisper เป็น AI ถอดเสียงพูดเป็นข้อความ ผลที่ได้บอกเราว่าแต่ละคลิปพูดเรื่องอะไรช่วงไหน เป็นข้อมูลสำคัญสำหรับเขียนบทในบทถัดไป</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ใช้ whisper ถอดข้อความของทุกคลิปมาดูหน่อย
+บอกเวลาของแต่ละประโยค แล้วสรุปเป็นไฟล์ transcripts.md
+เสียงเพี้ยนหรือไม่ชัดตรงไหน ให้ทำเครื่องหมาย [?]</code></pre></div>
+<p>ถ้าถอดครั้งแรกไม่ดี ให้ทำรอบสองโดยกรองเสียงรบกวน (เช่น high-pass, ลดนอยส์) และบอกบริบทของงานกับศัพท์เฉพาะให้ Whisper ช่วยเดาคำ:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ถอดเสียงอีกรอบ กรองเสียงรบกวนก่อน และใส่บริบทให้ Whisper
+บริบท: [หัวข้อ/ประเภทงาน] ศัพท์ที่อาจเจอ: [ชื่อเครื่องมือ ชื่อแบรนด์ คำเฉพาะ]
+แล้วเลือกผลที่อ่านรู้เรื่องกว่าของแต่ละคลิป</code></pre></div>
+<aside class="callout" role="note"><div class="callout__icon" aria-hidden="true">!</div><p class="callout__lead">AI ฟังผิดและเดาคำได้</p><p>ถ้าเสียงก้องหรืออัดไกล ผลถอดจะเพี้ยนหนัก บางครั้งเพี้ยนจนใช้ไม่ได้ Whisper เดาคำให้ดูเข้าที ซึ่งไม่ใช่ว่าคนพูดพูดแบบนั้นจริง ทุกคำที่จะขึ้นเป็นซับ ต้องให้คนฟังเทียบกับเสียงจริงก่อนเผยแพร่</p></aside>
+<p>แบบฝึกบทที่ 5: ถอดเสียงคลิปของตัวเอง แล้วทำรายการคำที่ AI ถอดผิดอย่างน้อย 3 คำพร้อมคำที่ถูก</p></article>
+<article class="chapter" id="script"><h2>บทที่ 6 เขียนบทโดยใช้เสียงเป็นแกน</h2><p>เสียงจริงจากคลิปเล่าเรื่องได้ดีกว่าข้อความที่ AI แต่งเอง หลักคิดคือให้เสียงของคนพูดในคลิปเป็นแกน ส่วนข้อความบนจอใช้อธิบายเฉพาะช่วงที่เสียงไม่ได้พูด และทุกช่วงที่มีคนพูดต้องมีซับเป็นตัวหนังสือ</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ลองใช้เสียงเป็นหลักแล้วทำคลิปเพื่ออธิบายงานนี้ ทำเนื้อหามาให้ดูก่อน
+ยังไม่ต้องทำวิดีโอ ขอเป็นตารางสคริปต์ที่มีคอลัมน์:
+ลำดับ | ช่วงเวลา | ภาพ (คลิปไหน) | เสียง (คลิปไหน วินาทีที่เท่าไหร่) | ข้อความบนจอหรือซับ
+ปลายทาง [ปลายทาง] สัดส่วน [..] ความยาวรวมไม่เกิน [..]
+ช่องไหนที่ถอดเสียงไม่ชัด ให้ใส่ [?] ไว้ ผมจะตรวจเอง</code></pre></div>
+<p>ลำดับเรื่องที่ใช้ได้กับวิดีโอเกือบทุกแบบ (ปรับความยาวแต่ละช่วงตามปลายทาง):</p>
+<ol class="num-list">
+<li><span class="n" aria-hidden="true">1</span><div class="item">เปิดด้วยฮุก: ประโยคหรือภาพที่ทำให้คนดูต่อ ยิ่งปลายทางเป็นคลิปสั้นยิ่งต้องเปิดไว สัก 3–4 วินาที</div></li>
+<li><span class="n" aria-hidden="true">2</span><div class="item">ชื่อเรื่องหรือบริบท: บอกสั้นๆ ว่านี่คืออะไร</div></li>
+<li><span class="n" aria-hidden="true">3</span><div class="item">เนื้อหาหลัก 2–3 ช่วง: ใช้เสียงจริงเป็นแกน</div></li>
+<li><span class="n" aria-hidden="true">4</span><div class="item">ปิดท้ายด้วยประโยคเดียวที่คนจำได้ หรือคำเชิญไปต่อ</div></li>
+</ol>
+<p>ตรวจและแก้บทเองก่อนไปต่อ นี่คือจุดที่คนยังสำคัญกว่า AI ที่สุด ช่องที่ AI ใส่ [?] ให้ไปฟังคลิปจริงแล้วแก้ถ้อยคำเอง</p>
+<p>แบบฝึกบทที่ 6: ขอตารางสคริปต์จาก AI แล้วตรวจแก้ช่อง [?] ทุกช่องด้วยหูของตัวเอง</p></article>
+<article class="chapter" id="explainer"><h2>บทที่ 7 ทำ explainer และเวอร์ชัน 2 จากคลิปตัวอย่าง</h2><section class="subchapter"><h3>7.1 explainer เวอร์ชันแรก</h3><p>เอาบทที่ตรวจแล้วมาทำเป็นวิดีโอจริง ให้ AI แยกงานเป็นชั้นๆ ได้แก่ ชั้นซับ ชั้นกราฟิก และชั้นเอฟเฟกต์ แล้วใส่เอฟเฟกต์เสียงเบาๆ เพื่อให้รอยตัดมีจังหวะ</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ใช้ /hyperframes ทำวิดีโออธิบายตามสคริปต์ในไฟล์ explainer-script.md
+ปลายทาง [ปลายทาง] สัดส่วน [..]
+- ซับตามเสียงจริงทุกช่วงที่มีคนพูด
+- ป้ายหัวข้อและกราฟิกอธิบายเฉพาะช่วงที่เสียงไม่ได้พูด
+- ฟอนต์ไทยอ่านง่าย (เช่น Prompt)
+- ใส่เสียง whoosh/pop เบาๆ ตรงรอยตัด
+- วางตัวหนังสือให้อยู่ในพื้นที่ปลอดภัย (safe zone) ของปลายทาง
+- ทำเสร็จแล้วรัน check และ snapshot ตรวจก่อน render</code></pre></div>
+<p>ตัวช่วยของ HyperFrames ที่ควรให้ AI ใช้ทุกครั้ง:</p>
+<ul class="bullets">
+<li><code>npx hyperframes check</code> ตรวจโครงสร้าง ความอ่านง่ายของสี และข้อความล้นขอบ</li>
+<li>ตัวอย่างในเคสต้นแบบ (ปลายทาง TikTok) ใช้ <code>--safe-zone tiktok</code> เพื่อเช็กพื้นที่ปลอดภัยของ TikTok ส่วนปลายทางอื่น ให้ดูตัวเลือกด้วย <code>npx hyperframes check --help</code> หรือถาม AI ให้เทียบกับกติกาของแพลตฟอร์มนั้น</li>
+<li><code>npx hyperframes snapshot --at 1,3,5</code> ถ่ายภาพนิ่งตามวินาทีที่ระบุ ให้ดูก่อน render</li>
+<li><code>npx hyperframes render</code> สร้างไฟล์ MP4</li>
+</ul></section>
+<section class="subchapter"><h3>7.2 เวอร์ชัน 2 จากคลิปตัวอย่าง (reference)</h3><p>วิธีที่ได้ผลคือเอาคลิปที่ชอบมาเป็นตัวอย่าง ให้ AI ดูแล้วสรุปเป็นกฎสไตล์ (ขนาดตัวอักษร จังหวะ สี การวางตำแหน่ง) แล้วเอาหลักการมาใช้กับเนื้อหาของเรา ไม่ใช่ลอกคลิปเขาทั้งดุ้น</p>
+<p>ก่อนเริ่มต้องเปิด Claude in Chrome ให้พร้อม (บทที่ 1) แล้วสั่งว่า:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ใช้ chrome extension เปิดดูคลิปนี้
+[ลิงก์ YouTube ของคลิปตัวอย่าง]
+แล้วใช้เป็น ref ในการวาง text กับ edit
+ให้สรุปกฎสไตล์ที่เห็นก่อน (ซับ การ์ดชื่อเรื่อง จังหวะการตัด โทนภาพ) แล้วรอผมยืนยัน
+จากนั้นทำเวอร์ชัน 2 ของคลิปเรา โดยเก็บเวอร์ชันแรกไว้ ไม่ทับ</code></pre></div>
+<p>ตัวอย่างกฎสไตล์ที่ AI ดึงออกมาจากคลิปตัวอย่างในเคสจริง:</p>
+<div class="table-wrap"><table><thead><tr><th>สิ่งที่เห็นในคลิปตัวอย่าง</th><th>สิ่งที่เอามาใช้กับคลิปเรา</th></tr></thead><tbody><tr><td>ซับขึ้นทีละคำ บรรทัดเล็กนำแล้วตามด้วยคำใหญ่ 1 คำ ไม่มีกล่องรองพื้น</td><td>ซับซ้อนบรรทัด ใช้เงาบางๆ วางในที่ว่างเหนือหัวคนดู</td></tr><tr><td>สีเน้นสีเดียว ฟอนต์ serif ตัวเอียงสำหรับคำภาษาอังกฤษ</td><td>เน้นคำเดียวต่อบรรทัดด้วยสีเหลือง คำอังกฤษใช้ serif เอียง</td></tr><tr><td>การ์ดชื่อเรื่อง ภาพขาวดำ แผ่นกระจกฝ้า</td><td>การ์ดชื่องานขาวดำ ซ้อนแผ่นกระจกฝ้า</td></tr><tr><td>ตัดแบบ hard cut ไม่มีทรานซิชันหวือหวา</td><td>ตัดชนตรงๆ เหลือแค่ซูมช้าๆ และซูมกระแทกตามจังหวะคำพูด</td></tr><tr><td>โทนมืด คอนทราสต์สูง ขอบมืด</td><td>ปรับโทนเป็นแบบ cinematic (บทที่ 8)</td></tr></tbody></table></div>
+<p>แบบฝึกบทที่ 7: เลือกคลิปตัวอย่าง 1 คลิป ให้ AI สรุปกฎสไตล์ 5 ข้อ แล้วทำเวอร์ชัน 2 วางเทียบกับเวอร์ชันแรก</p></section></article>
+<article class="chapter" id="grade"><h2>บทที่ 8 ปรับโทนด้วย /media-use</h2><p>HyperFrames มีระบบปรับสีของตัวเอง และ skill <code>/media-use</code> รู้วิธีใช้ จุดสำคัญที่ต้องสอน AI (และนักเรียน) คือใช้ preset และแผง Grade ไม่ใช่ให้ AI เขียน CSS filter หรือวาดขอบมืดเองเป็น div</p>
+<div class="table-wrap"><table><thead><tr><th>วิธี</th><th>ผลที่ได้</th></tr></thead><tbody><tr><td>CSS filter ที่ AI เขียนเอง</td><td>ใช้ได้ แต่ไม่ใช่วิธีมาตรฐาน แก้ต่อใน editor ยาก และไม่มีขั้นตอนตรวจก่อน/หลัง</td></tr><tr><td>preset ของ /media-use</td><td>ค่าบันทึกในแอตทริบิวต์ <code>data-color-grading</code> ของวิดีโอแต่ละตัว เปิดดูและปรับต่อในแผง Grade ได้ มีขั้นตอนถ่ายภาพก่อนและหลังมาเทียบ</td></tr></tbody></table></div>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ปรับโทนวิดีโอเวอร์ชัน 2 ด้วย /media-use ให้ดูเป็นหนัง (มืดขึ้น คอนทราสต์สูงขึ้น สีอ่อนลงนิด มี vignette)
+- ห้ามเขียน CSS filter เองและห้ามวางขอบมืดเป็น div ใน graphics
+- คลิปทั่วไปใช้ preset เดียวกันทั้งหมด ช็อตชื่อเรื่องให้เป็นขาวดำ
+- ถ่ายภาพก่อนและหลังที่ 4-6 จุดเวลาไว้ในโฟลเดอร์ snapshots เพื่อเทียบ
+- ผิวคนต้องยังดูเป็นธรรมชาติ ไฮไลต์บนจอไม่ขาวโพลน</code></pre></div>
+<p>ในเคสจริง AI ใช้ preset ชื่อ deep-contrast ความแรงประมาณ 70% (ลดแสงลงนิด กดไฮไลต์ ลดความอิ่มสีเล็กน้อย ใส่ขอบมืด) กับคลิปทั่วไป และ mono-clean สำหรับช็อตขาวดำ ค่าเหล่านี้เป็นตัวอย่าง ไม่ใช่สูตรตายตัว ให้ปรับตามภาพและแบรนด์ของคุณ งานองค์กรหรือสัมภาษณ์อาจเหมาะกับโทนที่เป็นธรรมชาติกว่านี้</p>
+<p>แบบฝึกบทที่ 8: ปรับโทนด้วย preset แล้วเทียบภาพก่อน/หลังอย่างน้อย 3 เฟรม ตอบว่าสีผิวคนยังธรรมชาติไหม และไฮไลต์ไหม้ไหม</p></article>
+<article class="chapter" id="editor"><h2>บทที่ 9 แก้เองใน HyperFrames editor</h2><p>ไม่ต้องสั่ง AI ทุกเรื่อง จะแก้เองด้วยมือก็ได้ ในหน้าเว็บของ HyperFrames editor เปิดโปรเจกต์ด้วยคำสั่งเดียวในโฟลเดอร์โปรเจกต์:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx hyperframes preview</code></pre></div>
+<p>เมื่อเลือกคลิปแล้ว ดูแผงด้านขวา (Design) และแถบ timeline ด้านล่าง:</p>
+<div class="table-wrap"><table><thead><tr><th>ส่วนของ editor</th><th>ทำอะไรได้</th></tr></thead><tbody><tr><td>Timeline</td><td>ตัดคลิปที่ playhead (Split) แก้แบบ ripple มี snap ใส่ beat marker เลือกคลิปที่ผูกกันพร้อมกันได้</td></tr><tr><td>Keyframes</td><td>คลิปมี keyframe ของ Scale, Position ฯลฯ บน timeline กดแก้ easing ของแต่ละช่วงได้ มีโหมดอัด keyframe อัตโนมัติ</td></tr><tr><td>Style</td><td>สีเติม ขอบ เงา blend mode เบลอ backdrop blur mask opacity</td></tr><tr><td>Grade</td><td>Contrast, Highlights, Shadows, White/Black point, Warmth, Tint, Vibrance, Saturation, Vignette และ Scopes ให้ดูค่าสี</td></tr><tr><td>Effects</td><td>หมวด Essentials, Retro &amp; Glitch, Print, Art เช่น Blur, Pixelate, Bloom</td></tr><tr><td>Overlays</td><td>ใส่เลเยอร์ซ้อนทับ รวมถึงครอปและหมุนบนจอ</td></tr><tr><td>Audio FX</td><td>EQ เบส/กลาง/แหลม, high-pass/low-pass, Gain, Compressor, Limiter, True-peak limiter, Noise gate, Reverb และ ducking ลดเสียงพื้นหลังเมื่อมีเสียงพูด</td></tr></tbody></table></div>
+<div class="link-cards">
+<a class="link-card" href="https://hyperframes.heygen.com/studio/index.md" rel="noopener noreferrer" target="_blank"><span class="site">hyperframes.heygen.com</span><span class="title">Edit in the browser editor</span></a>
+<a class="link-card" href="https://hyperframes.heygen.com/studio/timeline.md" rel="noopener noreferrer" target="_blank"><span class="site">hyperframes.heygen.com</span><span class="title">Edit timing on the timeline</span></a>
+<a class="link-card" href="https://hyperframes.heygen.com/studio/audio-effects.md" rel="noopener noreferrer" target="_blank"><span class="site">hyperframes.heygen.com</span><span class="title">Mix audio</span></a>
+<a class="link-card" href="https://hyperframes.heygen.com/prompting/color-grading.md" rel="noopener noreferrer" target="_blank"><span class="site">hyperframes.heygen.com</span><span class="title">Colour, effects, 3D and generated art</span></a>
+</div>
+<p>editor ยังอยู่ระหว่างพัฒนา หลังแก้ด้วยมือ ให้ render แล้วเปิดไฟล์ MP4 ดูจริงทุกครั้ง ว่าค่าที่แก้ติดมาครบ ถ้าอยากให้ AI แก้ต่อ ให้บอกว่าแก้อะไรไปแล้ว AI จะอ่านโปรเจกต์ที่เปลี่ยนไปได้</p>
+<p>แบบฝึกบทที่ 9: เปิด <code>npx hyperframes preview</code> แก้เอง 3 อย่าง ได้แก่ ตัดช็อตหนึ่งให้สั้นลงด้วย Split, ปรับค่า Grade ของหนึ่งคลิป, และปรับเสียงพูดกับเอฟเฟกต์เสียงให้พอดีกัน</p></article>
+<article class="chapter" id="mistakes"><h2>บทที่ 10 ข้อผิดพลาดที่พบบ่อย</h2><p>ทั้งหมดนี้เกิดขึ้นจริงในเคสที่ใช้สอนบทเรียนนี้</p>
+<div class="table-wrap"><table><thead><tr><th>ข้อผิดพลาด</th><th>ผลที่เกิด</th><th>วิธีแก้</th></tr></thead><tbody><tr><td>เชื่อซับที่ AI เดาคำ</td><td>ซับมีคำที่คนพูดไม่ได้พูดจริง เพราะเสียงก้องแล้ว Whisper เดา</td><td>ฟังเทียบเสียงจริงทุกคำ ให้ AI ใส่ [?] ในช่องที่ไม่แน่ใจและถามก่อนเผยแพร่</td></tr><tr><td>ปล่อยให้ AI เขียน CSS เองเพื่อปรับสี</td><td>ได้โทนแต่ไม่ใช่วิธีมาตรฐาน แก้ยาก</td><td>ติดตั้ง skill ชุดหลักก่อน และสั่งให้ใช้ /media-use กับ preset</td></tr><tr><td>ให้ AI คลิกหน้าจอโปรแกรมเอง (computer use)</td><td>คลิกพลาด หน้าต่างอยู่คนละ Space ภาพค้าง ไม่เสถียร</td><td>สั่งงานผ่านคำสั่ง (CLI) หรือไฟล์โปรเจกต์ ซึ่งเสถียรกว่า เช่น พิมพ์ว่า “ทำผ่าน CLI”</td></tr><tr><td>ตัวหนังสืออยู่นอก safe zone ของปลายทาง</td><td>โดน UI ของแอปบัง หรือขอบตัดคำ</td><td>รัน <code>check</code> ทุกครั้ง ในเคส TikTok (1080×1920) ข้อความหลักอยู่ราว y 288–1248 และ x 120–888 ปลายทางอื่นให้เช็กกติกาของแพลตฟอร์มนั้น</td></tr><tr><td>ซับบังหน้าคน</td><td>ภาพหมู่หน้าถูกตัวหนังสือทับ</td><td>ย้ายซับไปที่ว่างเหนือหัวหรือด้านล่าง และสั่งให้ snapshot เช็ก</td></tr><tr><td>ใช้สัดส่วนภาพไม่ตรงกับปลายทาง</td><td>ภาพถูกครอป ขอบจอมีแถบดำ หรือซับตกขอบ</td><td>ตัดสินใจปลายทางและสัดส่วนก่อนเริ่ม แล้วใส่ไว้ใน prompt ทุกครั้ง</td></tr><tr><td>ขอให้ทำสวยตั้งแต่รอบแรก แล้วแก้ทีเดียวหลายอย่าง</td><td>ผลไม่ตรงใจ ไม่รู้ว่าอะไรเปลี่ยนจากอะไร</td><td>ตัดหยาบก่อน แล้วแก้ทีละจุด พร้อมบอกว่าเก็บของเดิมไว้</td></tr><tr><td>ใช้คลิปที่เสียงอัดไกลมาเป็นแกนของเรื่อง</td><td>ถอดไม่ได้ ต้องหาวิธีอื่น</td><td>เลือกคลิปที่เสียงชัด ส่วนคลิปที่ไม่ชัดใช้เป็นภาพประกอบและลดเสียงต้นฉบับ</td></tr><tr><td>Ok to proceed? (y) ค้างอยู่</td><td>คำสั่งติดตั้งค้าง ไม่เดินต่อ</td><td>ไปพิมพ์ y ใน Terminal แล้วกด Enter</td></tr><tr><td>ลอกสไตล์คลิปตัวอย่างทั้งดุ้น</td><td>งานเหมือนเกินไป และมีปัญหาลิขสิทธิ์</td><td>เก็บเฉพาะหลักการ เช่น จังหวะ ลำดับขนาดตัวอักษร โทนสี</td></tr></tbody></table></div></article>
+<article class="chapter" id="render"><h2>บทที่ 11 Render และเช็กลิสต์ก่อนส่งงาน</h2><p>เมื่อพอใจแล้ว render เป็น MP4 ด้วยคำสั่งนี้ในโฟลเดอร์โปรเจกต์ หรือสั่ง Claude Code ให้ทำก็ได้:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx hyperframes render --output final.mp4</code></pre></div>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>render วิดีโอนี้เป็น MP4 สำหรับ [ปลายทาง] สัดส่วน [..] ขนาด [..] 30fps
+ปรับความดังเสียงรวมให้อยู่ราว -14 LUFS (peak ไม่เกิน -1 dB) [ถ้าเป็นงานออกอากาศ ใช้ตามสเปกของผู้รับ]
+หลัง render ให้ดึงเฟรมจากไฟล์ที่ได้ มาดูที่ 3-4 จุดเวลา และรายงานความยาว ขนาดไฟล์ และความดังจริง</code></pre></div>
+<p>ถ้าต้องส่งหลายปลายทางจากโปรเจกต์เดียว ให้ทำเวอร์ชันของแต่ละสัดส่วนแยกกัน (เช่น 16:9 สำหรับ YouTube และ 9:16 สำหรับ Reels) แล้วเช็กซับกับตำแหน่งกราฟิกใหม่ทุกเวอร์ชัน อย่าครอปจากอีกเวอร์ชันแล้วส่งเลย</p>
+<section class="subchapter"><h3>เช็กลิสต์ก่อนส่งงาน (ทุกปลายทาง)</h3><ul class="checklist">
+<li><label><input type="checkbox"> <span>สเปกไฟล์ตรงกับปลายทาง: สัดส่วน ขนาด ความยาว และเปิดดูได้ทั้งไฟล์</span></label></li>
+<li><label><input type="checkbox"> <span>ซับ: ฟังเทียบเสียงจริงทุกคำ แก้คำที่ AI เดาหรือมี [?]</span></label></li>
+<li><label><input type="checkbox"> <span>ตัวอักษรและกราฟิกอยู่ในพื้นที่ปลอดภัยของปลายทาง ไม่ชิดขอบ ไม่บังหน้าคน และอ่านออกบนหน้าจอเล็ก</span></label></li>
+<li><label><input type="checkbox"> <span>เสียง: ความดังรวมตามปลายทาง (ราว −14 LUFS สำหรับออนไลน์ส่วนใหญ่ งานออกอากาศตามสเปกผู้รับ) เสียงพูดชัด เอฟเฟกต์ไม่ดังกลบ</span></label></li>
+<li><label><input type="checkbox"> <span>ภาพ: โทนสม่ำเสมอทั้งคลิป สีผิวคนเป็นธรรมชาติ ไม่มีช่วงเบลอที่ควรตัด</span></label></li>
+<li><label><input type="checkbox"> <span>เพลงและวัสดุอื่น: ไม่มีเพลงลิขสิทธิ์ที่ติดมากับเสียงที่อัด และมีสิทธิ์ใช้ฟอนต์ ภาพ เพลงที่ใส่เพิ่มทั้งหมด</span></label></li>
+<li><label><input type="checkbox"> <span>ความยินยอม: คนที่หน้าชัดในคลิปอนุญาตให้เผยแพร่แล้ว</span></label></li>
+<li><label><input type="checkbox"> <span>ข้อเท็จจริง: ชื่อ ตำแหน่ง ตัวเลข และข้อความบนจอถูกต้องทั้งหมด</span></label></li>
+<li><label><input type="checkbox"> <span>ปลายทางเฉพาะ: ชื่อไฟล์ ภาพปก (thumbnail) คำบรรยาย และข้อกำหนดของแพลตฟอร์มหรือผู้ว่าจ้างครบ</span></label></li>
+<li><label><input type="checkbox"> <span>สำรองไฟล์โปรเจกต์ไว้ เผื่อต้องแก้และ render ใหม่</span></label></li>
+</ul></section>
+<p>แบบฝึกบทที่ 11: render ไฟล์สุดท้าย แล้วให้เพื่อนตรวจด้วยเช็กลิสต์นี้ ทำเครื่องหมายข้อที่ไม่ผ่านและแก้</p></article>
+<article class="chapter" id="make-skill"><h2>บทที่ 12 เก็บสไตล์ของตัวเองเป็น skill</h2><p>จุดจบของคลาสนี้คือสไตล์ของตัวเอง เมื่อคุณทำทั้งหมดนี้แล้วชอบผลลัพธ์ อย่าปล่อยให้ความรู้หายไปกับแชท ให้เก็บเป็น skill ของ Claude Code ไว้ตัดวิดีโอในสไตล์นั้น ครั้งต่อไปพิมพ์ชื่อ skill แล้วบอกโฟลเดอร์คลิปกับปลายทาง AI จะทำตามกติกาที่คุณเก็บไว้ครบ ไม่ต้องอธิบายซ้ำ นี่คือ Your Own Style ที่ชื่อคลาสพูดถึง</p>
+<p>ตัวอย่างสไตล์ที่ควรแยกเป็นคนละ skill: explainer-cinematic (อธิบายเรื่อง โทนหนัง), interview-clean (สัมภาษณ์ ซับสะอาด), event-recap (สรุปงานสั้นๆ), product-demo (สาธิตสินค้า) แต่ละตัวมีกติกาซับ สี จังหวะ และเสียงของตัวเอง</p>
+<section class="subchapter"><h3>skill คืออะไรและวางที่ไหน</h3><ul class="bullets">
+<li>skill คือโฟลเดอร์ที่มีไฟล์ <code>SKILL.md</code> ข้างใน ชื่อโฟลเดอร์กลายเป็นคำสั่ง <code>/ชื่อ</code></li>
+<li>เก็บไว้ที่ <code>~/.claude/skills/&lt;ชื่อ&gt;/SKILL.md</code> เพื่อใช้ได้ทุกโปรเจกต์ในเครื่อง หรือ <code>.claude/skills/&lt;ชื่อ&gt;/SKILL.md</code> เพื่อใช้เฉพาะโปรเจกต์นั้น</li>
+<li>ไฟล์เริ่มด้วย frontmatter (ส่วนหัวคั่นด้วย ---) ที่มี name และ description ตามด้วยคำแนะนำเป็นข้อความธรรมดา</li>
+<li>description สำคัญ เพราะ Claude ใช้มันตัดสินใจว่าจะเรียก skill เมื่อไหร่ ให้เขียนว่า ใช้เมื่อไหร่ ทำอะไร</li>
+<li>อย่าตั้งชื่อโฟลเดอร์ว่า synced (ชื่อนี้ Claude Code สงวนไว้)</li>
+<li>เนื้อหาของ skill จะถูกโหลดเมื่อใช้เท่านั้น เขียนยาวได้โดยไม่รกแชท</li>
+</ul></section>
+<section class="subchapter"><h3>วิธีที่ง่ายที่สุด: ให้ Claude สร้างให้</h3><p>ในแชทเดิมที่ทำวิดีโอเสร็จแล้ว พิมพ์:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>จากงานที่เราเพิ่งทำเสร็จในโปรเจกต์นี้ ช่วยสร้าง skill ชื่อ explainer-cinematic
+เก็บไว้ที่ ~/.claude/skills/explainer-cinematic/SKILL.md
+
+ให้สรุปกติกาสไตล์ที่เราใช้จริงเป็นข้อๆ:
+- ซับ (รูปแบบ ฟอนต์ สี ตำแหน่ง)
+- preset สีที่ใช้กับ /media-use
+- จังหวะการตัดและการเคลื่อนกล้อง
+- เป้าหมายความดังเสียง และการใช้เอฟเฟกต์เสียง
+- ขั้นตอนทำงานตั้งแต่ถอดเสียงถึงตรวจก่อนส่งงาน
+- ให้ถามผู้ใช้ก่อนเสมอว่าปลายทางคืออะไร แล้วเลือกสัดส่วน ความยาว และความดังตามนั้น
+ให้ skill เรียกใช้ /hyperframes และ /media-use ทุกครั้ง
+เขียน description ให้ชัดว่าใช้เมื่อไหร่ แล้วให้ผมอ่านตรวจก่อนบันทึก</code></pre></div></section>
+<section class="subchapter"><h3>ตัวอย่างโครง SKILL.md</h3><p>ตัวอย่างนี้ใช้ค่าจากเคสจริงของบทเรียน ปรับให้เข้ากับสไตล์และแบรนด์ของคุณ</p>
+<div class="codeblock codeblock--tall"><div class="codeblock__bar"><span class="codeblock__label">SKILL.md</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>---
+name: explainer-cinematic
+description: ตัดวิดีโออธิบายเหตุการณ์หรืองานจากคลิปดิบในโฟลเดอร์ ใช้เสียงจริงเป็นแกน มีซับซ้อนบรรทัดและโทนมืดแบบหนัง รองรับหลายปลายทาง (16:9, 9:16, 4:5) ใช้เมื่อผู้ใช้ขอให้ตัดหรือทำวิดีโออธิบายแบบ cinematic
+---
+
+# explainer-cinematic
+
+## ก่อนเริ่มเสมอ
+- ถามผู้ใช้: ปลายทางคืออะไร (YouTube / งานองค์กร / TikTok / Reels / ฟีด) ความยาวสูงสุดเท่าไหร่
+- เลือกสัดส่วนตามปลายทาง: 16:9 (1920x1080), 9:16 (1080x1920), 1:1 หรือ 4:5 (1080x1080 / 1080x1350)
+- ถ้าเป็นงานออกอากาศ ให้ถามสเปกความดังและรูปแบบไฟล์ของผู้รับ
+
+## ขั้นตอนทำงาน
+1. อ่าน /hyperframes และ /media-use ก่อนเสมอ ถ้าไม่มี skill ให้หยุดและบอกผู้ใช้ให้รัน npx hyperframes skills update
+2. ลิสต์คลิปในโฟลเดอร์ ความยาว ความละเอียด HDR หรือไม่ มีเสียงหรือไม่ แจ้งปัญหาก่อนทำต่อ
+3. ถอดเสียงทุกคลิป ใส่ [?] ในคำที่ไม่ชัด ห้ามเดาคำแล้วใช้เป็นซับโดยไม่บอก
+4. เขียนตารางสคริปต์ (ภาพ / เสียง / ข้อความบนจอ) แล้วรอผู้ใช้ยืนยันก่อนสร้างวิดีโอ
+5. สร้างโปรเจกต์ HyperFrames แยกชั้น captions, graphics, fx
+6. ปรับโทนด้วย /media-use เท่านั้น
+7. รัน check และ snapshot ก่อน render ตรวจ safe zone ของปลายทาง
+8. render แล้วรายงานความยาว ขนาดไฟล์ และความดังจริง
+
+## ซับ
+- ขึ้นทีละคำ บรรทัดเล็กนำแล้วตามด้วยคำใหญ่หนึ่งคำ
+- ไม่มีกล่องรองพื้น ใช้เงาบางๆ
+- วางในที่ว่างเหนือหัวคนดู ห้ามบังหน้าคน และอยู่ใน safe zone ของปลายทาง
+- เน้นสีเหลืองคำเดียวต่อบรรทัด คำภาษาอังกฤษใช้ serif ตัวเอียง
+- ฟอนต์ไทย: Prompt
+
+## สี
+- คลิปทั่วไป: preset deep-contrast ความแรงราว 70% ลดแสงนิด ไฮไลต์ลง สีอ่อนลงเล็กน้อย vignette อ่อน
+- ช็อตชื่อเรื่อง: preset mono-clean (ขาวดำ) และแผ่นกระจกฝ้าเบลอด้านหลังตัวหนังสือ
+- ห้ามเขียน CSS filter เองหรือวาดขอบมืดเป็น div
+
+## จังหวะการตัด
+- hard cut เป็นหลัก ไม่ใส่ทรานซิชันหวือหวา
+- ซูมช้าๆ ในแต่ละช็อต และซูมกระแทกตามคำสำคัญของเสียงพูด
+- ความยาวช็อตและความยาวรวมให้เหมาะกับปลายทาง (คลิปสั้นแนวตั้ง ช็อตละ 3-6 วินาที ความยาวรวม 30-45 วินาที)
+
+## เสียง
+- ความดังรวมราว -14 LUFS peak ไม่เกิน -1 dB สำหรับออนไลน์ ถ้าเป็นงานออกอากาศให้ใช้ตามสเปกผู้รับ
+- เสียงพูดจริงเป็นหลัก ลดเสียงต้นฉบับของช็อตที่มีแต่เสียงคุยรอบข้าง
+- เอฟเฟกต์ whoosh/pop เบาๆ ตรงรอยตัดเท่านั้น
+
+## ก่อนส่งงาน
+- รายงานรายการ [?] ที่ยังไม่ยืนยัน
+- เตือนเรื่องเพลงลิขสิทธิ์และการขออนุญาตคนในภาพ
+- ถ้าต้องส่งหลายปลายทาง ให้ทำแยกเวอร์ชันตามสัดส่วน ไม่ครอปจากเวอร์ชันอื่น
+</code></pre></div></section>
+<section class="subchapter"><h3>ทดสอบและปรับปรุง skill</h3><ol class="num-list">
+<li><span class="n" aria-hidden="true">1</span><div class="item">เปิด session ใหม่ แล้วพิมพ์ <code>/</code> ดูว่าชื่อ skill ขึ้นหรือไม่</div></li>
+<li><span class="n" aria-hidden="true">2</span><div class="item">ลองกับคลิปชุดใหม่ที่ไม่เคยใช้ และเทียบผลกับที่คุณทำเอง</div></li>
+<li><span class="n" aria-hidden="true">3</span><div class="item">ถ้า AI ไม่เรียกใช้ skill เอง ให้ปรับ description ให้ชัดขึ้น หรือเรียกตรงๆ ด้วย <code>/explainer-cinematic</code></div></li>
+<li><span class="n" aria-hidden="true">4</span><div class="item">ถ้า AI ทำผิดกติกาซ้ำ ให้เพิ่มข้อห้ามที่ชัดเจนลงใน SKILL.md</div></li>
+<li><span class="n" aria-hidden="true">5</span><div class="item">ทุกครั้งที่ได้สไตล์ใหม่ที่ชอบ ให้เก็บเป็น skill ใหม่ แทนที่จะแก้ตัวเดิมจนปนกัน</div></li>
+</ol></section>
+<p>แบบฝึกบทที่ 12: สร้าง skill ของสไตล์ที่คุณชอบ 1 ตัว (ให้ Claude สร้างให้แล้วอ่านตรวจเอง) แล้วลองกับคลิปชุดใหม่และปลายทางคนละแบบกับครั้งแรก ดูว่าผลใกล้เคียงกับที่ทำเองในบทที่ 4–11 หรือไม่</p></article>
+    </main>
+  </div>
+
+  <section class="sources" id="sources">
+    <h2>แหล่งข้อมูล</h2>
+    <ol>
+      <li><a href="https://github.com/heygen-com/hyperframes" rel="noopener noreferrer" target="_blank">https://github.com/heygen-com/hyperframes</a></li>
+<li><a href="https://hyperframes.heygen.com" rel="noopener noreferrer" target="_blank">https://hyperframes.heygen.com</a></li>
+<li><a href="https://hyperframes.heygen.com/llms.txt" rel="noopener noreferrer" target="_blank">https://hyperframes.heygen.com/llms.txt</a></li>
+<li><a href="https://hyperframes.heygen.com/guides/with-claude-code.md" rel="noopener noreferrer" target="_blank">https://hyperframes.heygen.com/guides/with-claude-code.md</a></li>
+<li><a href="https://hyperframes.heygen.com/guides/skills.md" rel="noopener noreferrer" target="_blank">https://hyperframes.heygen.com/guides/skills.md</a></li>
+<li><a href="https://hyperframes.heygen.com/guides/captions-and-recuts.md" rel="noopener noreferrer" target="_blank">https://hyperframes.heygen.com/guides/captions-and-recuts.md</a></li>
+<li><a href="https://code.claude.com/docs/en/skills" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs/en/skills</a></li>
+<li><a href="https://support.google.com/drive/answer/2375012" rel="noopener noreferrer" target="_blank">https://support.google.com/drive/answer/2375012</a></li>
+<li><a href="https://support.google.com/drive/answer/16631477" rel="noopener noreferrer" target="_blank">https://support.google.com/drive/answer/16631477</a></li>
+    </ol>
+  </section>
+
+  <footer class="site-footer">
+    <a class="foot-brand" href="https://popcont.ai" rel="noopener noreferrer" target="_blank">
+      <img class="foot-logo-black" src="assets/logo-black.png" alt="popcont">
+      <img class="foot-logo-white" src="assets/logo-white.png" alt="popcont">
+      <span>popcont.ai</span>
+    </a>
+    <span>Edit VDO with AI: From Zero to Your Own Style</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
