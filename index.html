@@ -106,6 +106,7 @@
 <div class="prop"><dt>Prompt</dt><dd>ข้อความที่เราพิมพ์สั่ง AI</dd></div>
 </dl></article>
 <article class="chapter" id="setup"><h2>บทที่ 1 เตรียมเครื่อง</h2><p>ทำบทนี้ครั้งเดียวต่อเครื่อง ตัวอย่างในบทเรียนใช้ Mac ส่วน Windows ใช้หลักเดียวกันแต่คำสั่งติดตั้งบางตัวต่างกัน</p>
+<div class="callout-inline callout-inline--req" role="note"><strong>คลาสนี้ต้องใช้บัญชี Claude แบบ Pro ขึ้นไป</strong> (Pro, Max, Ultra, Team หรือ Enterprise) เพราะแท็บ Code ในแอป Claude Desktop ใช้กับแผนฟรีไม่ได้</div>
 <div class="recommend recommend--primary" id="easiest">
 <p class="recommend__badge">ทางที่ง่ายที่สุด (ไม่ต้องใช้ Terminal)</p>
 <h3 class="recommend__title">ให้ Claude Desktop ติดตั้งให้ทั้งหมด</h3>
@@ -160,7 +161,10 @@
 <div class="recommend recommend--alt" id="terminal-fallback">
 <p class="recommend__badge">ทางสำรอง (ผ่าน Terminal)</p>
 <h3 class="recommend__title">ให้สคริปต์เช็กและติดตั้งให้ผ่าน Terminal</h3>
-<p>ใช้ทางนี้ถ้าทางที่ง่ายที่สุดด้านบนไม่ได้ผล วิธีนี้ต้องเปิด Terminal และอาจต้องใส่รหัสผ่านเครื่องตอนติดตั้ง Homebrew ให้รันคำสั่งเดียวด้านล่าง สคริปต์จะเช็กของที่มีอยู่แล้ว แล้วติดตั้งเฉพาะตัวที่ยังไม่มีหรือเวอร์ชันต่ำเกินไป ได้แก่ Homebrew, Node.js ตั้งแต่ v22.19, FFmpeg, whisper-cpp และ skill ของ HyperFrames แล้วรัน doctor ท้ายสุด</p>
+<p class="callout-inline">ใช้เฉพาะกรณีที่วิธีแรกลงไม่ได้จริง ๆ เท่านั้น — ปกติไม่ต้องใช้ วิธีแรกผ่าน Claude Desktop ใช้ได้แน่นอน</p>
+<details class="fallback-details">
+<summary>เปิดดูวิธีติดตั้งผ่าน Terminal</summary>
+<p>วิธีนี้ต้องเปิด Terminal และอาจต้องใส่รหัสผ่านเครื่องตอนติดตั้ง Homebrew ให้รันคำสั่งเดียวด้านล่าง สคริปต์จะเช็กของที่มีอยู่แล้ว แล้วติดตั้งเฉพาะตัวที่ยังไม่มีหรือเวอร์ชันต่ำเกินไป ได้แก่ Homebrew, Node.js ตั้งแต่ v22.19, FFmpeg, whisper-cpp และ skill ของ HyperFrames แล้วรัน doctor ท้ายสุด</p>
 <p>ไม่ต้องติดตั้งคำสั่ง <code>claude</code> ใน Terminal คลาสนี้ใช้แอป Claude Desktop ที่แท็บ Code ซึ่งมี Claude Code ในตัว และอ่าน skill จากโฟลเดอร์ <code>~/.claude/skills/</code> บนเครื่องคุณได้เลย ตามเอกสารของ Anthropic Node.js ยังต้องลง เพราะใช้รัน HyperFrames ไม่ใช่เพราะแอป Claude</p>
 <p>อ่านสคริปต์ก่อนรันได้ที่ <a href="setup.sh">setup.sh</a> หรือเปิด <a href="https://schwatkho.github.io/edit-vdo-with-ai/setup.sh" rel="noopener noreferrer" target="_blank">https://schwatkho.github.io/edit-vdo-with-ai/setup.sh</a></p>
 <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>curl -fsSL https://schwatkho.github.io/edit-vdo-with-ai/setup.sh | bash</code></pre></div>
@@ -185,35 +189,12 @@
 <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์ทดสอบ</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>/hyperframes ช่วยบอกหน่อยว่าตอนนี้มี skill ของ HyperFrames อะไรบ้าง</code></pre></div>
 <div class="step__detail">ถ้า Claude ตอบรายชื่อ skill ของ HyperFrames แปลว่าพร้อมเรียนต่อ</div></div></li>
 </ol>
+<p>ถ้ายังไม่ผ่าน ให้แคปหน้าจอส่งผู้สอน</p>
 </div>
+</details>
 </div>
-<h3 class="fallback-title">ลงเองทีละตัว</h3>
-<aside class="callout callout--checks" role="note">
-<div class="callout__icon" aria-hidden="true">!</div>
-<p class="callout__lead">เช็คก่อนว่ามีหรือยัง</p>
-<div class="callout__body">
-<p>Mac ทุกเครื่อง รวมถึงเครื่องใหม่อย่าง MacBook Air M5 ไม่ได้ติดตั้ง Claude Code, Node.js, Homebrew หรือ FFmpeg มาให้จากโรงงาน ไม่ว่าจะเป็นรุ่นหรือชิปไหน คนที่เคยติดตั้งไว้ก่อนแล้วเท่านั้นที่ข้ามขั้นได้ เปิด Terminal แล้วรันคำสั่งเช็กทีละตัวด้านล่าง ถ้าคำสั่งขึ้นเลขเวอร์ชัน ให้ข้ามขั้นติดตั้งของอันนั้นได้เลย ถ้าขึ้นว่า <code>command not found</code> แสดงว่าเครื่องยังไม่มี ต้องติดตั้งในขั้นด้านล่าง</p>
-<p>เช็กแอป Claude Desktop: เปิดแอป Claude แล้วเข้าแท็บ Code ได้ก็พอ ไม่ต้องมีคำสั่ง <code>claude</code> ใน Terminal คำสั่งด้านล่างเป็นทางเลือก เฉพาะคนที่ลง CLI ไว้แล้ว</p>
-<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">ทางเลือก</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>claude --version</code></pre></div>
-<p>เช็ก Node.js ต้องขึ้น v22.19 หรือสูงกว่า ถ้าต่ำกว่านี้ให้อัปเดต</p>
-<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>node -v</code></pre></div>
-<p>เช็ก Homebrew</p>
-<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>brew -v</code></pre></div>
-<p>เช็ก FFmpeg</p>
-<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ffmpeg -version</code></pre></div>
-</div>
-</aside>
-<ol class="steps">
-<li><span class="step__n" aria-hidden="true">1</span><div><div class="step__title">เปิดแอป Claude Desktop แล้วล็อกอิน ที่แท็บ Code</div><div class="step__detail">คลาสนี้ใช้แอป Claude บนเครื่อง ที่แท็บ Code ซึ่งมี Claude Code ในตัว ตามเอกสารของ Anthropic ไม่ต้องติดตั้งคำสั่ง <code>claude</code> ใน Terminal ถ้ายังไม่มีแอป ให้ดาวน์โหลดที่ <a href="https://code.claude.com/docs/en/desktop-quickstart" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs/en/desktop-quickstart</a> ต้องมีแพ็กเกจที่เปิดแท็บ Code ได้ ทุกครั้งที่ AI จะรันคำสั่ง แอปจะถามก่อน ให้อ่านว่ามันจะทำอะไรแล้วค่อยกดอนุญาต</div></div></li>
-<li><span class="step__n" aria-hidden="true">2</span><div><div class="step__title">ติดตั้ง Node.js เวอร์ชัน 22.19 ขึ้นไป (มาพร้อม npm)</div><div class="step__detail">ดาวน์โหลดที่ <a href="https://nodejs.org" rel="noopener noreferrer" target="_blank">https://nodejs.org</a> แล้วเช็กด้วย <code>node -v</code> ต้องขึ้น v22.19 หรือสูงกว่า ถ้าติดตั้ง Homebrew แล้ว จะใช้ <code>brew install node</code> ก็ได้ แต่ต้องเช็กเวอร์ชันให้ครบตามนี้ ถ้าต่ำกว่า v22.19 ให้อัปเดต</div></div></li>
-<li><span class="step__n" aria-hidden="true">3</span><div><div class="step__title">ติดตั้ง Homebrew</div><div class="step__detail">Homebrew ใช้ติดตั้งโปรแกรมจากคำสั่งบน Mac ดูวิธีล่าสุดที่ <a href="https://brew.sh" rel="noopener noreferrer" target="_blank">https://brew.sh</a> เปิด Terminal แล้ววางคำสั่งนี้ตามที่เว็บทางการระบุ:</div>
-<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</code></pre></div>
-<div class="step__detail">หลังติดตั้งบนเครื่อง Apple Silicon ให้ทำตามบรรทัด &quot;Next steps&quot; ที่ตัวติดตั้งพิมพ์ขึ้นมา เพื่อเพิ่ม brew เข้า PATH แล้วเปิด Terminal ใหม่ จากนั้นเช็กด้วย <code>brew -v</code></div></div></li>
-<li><span class="step__n" aria-hidden="true">4</span><div><div class="step__title">ติดตั้ง FFmpeg</div><div class="step__detail">ใช้สำหรับ render MP4 บน Mac พิมพ์ <code>brew install ffmpeg</code> (ต้องมี Homebrew) หรือดูตัวติดตั้งอื่นที่ <a href="https://ffmpeg.org/download.html" rel="noopener noreferrer" target="_blank">https://ffmpeg.org/download.html</a></div></div></li>
-<li><span class="step__n" aria-hidden="true">5</span><div><div class="step__title">ติดตั้ง Claude in Chrome (ใช้ในบทที่ 7)</div><div class="step__detail">ส่วนเสริมของ Chrome ให้ AI เปิดดูคลิปตัวอย่างบนเว็บได้ ล็อกอินบัญชี Claude เดียวกัน ดูที่ <a href="https://claude.ai/chrome" rel="noopener noreferrer" target="_blank">https://claude.ai/chrome</a></div></div></li>
-<li><span class="step__n" aria-hidden="true">6</span><div><div class="step__title">เช็กความพร้อมด้วย doctor</div><div class="step__detail">พิมพ์ <code>npx hyperframes doctor</code> ใน Terminal มันจะรายงานสิ่งที่ขาด เช่น FFmpeg หรือ Node เวอร์ชันเก่า แก้ตามที่มันบอกจนผ่าน</div></div></li>
-</ol>
 <p>เรื่องการถอดเสียง (บทที่ 5) ไม่ต้องติดตั้งเองตอนนี้ เราจะสั่งให้ AI ติดตั้งและเลือกโมเดลให้ หรือใช้คำสั่งถอดเสียงที่มากับ HyperFrames</p>
+<p>ส่วนเสริม <strong>Claude in Chrome</strong> ใช้ในบทที่ 7 ติดตั้งได้ที่ <a href="https://claude.ai/chrome" rel="noopener noreferrer" target="_blank">https://claude.ai/chrome</a> แล้วล็อกอินบัญชี Claude เดียวกัน</p>
 <p>แบบฝึกบทที่ 1: รัน <code>npx hyperframes doctor</code> ให้ผ่านทุกข้อ แล้วถ่ายภาพหน้าจอเก็บไว้</p></article>
 <article class="chapter" id="skills"><h2>บทที่ 2 ติดตั้ง HyperFrames และ skill</h2><p>HyperFrames ไม่ต้องติดตั้งเป็นโปรแกรม รันผ่านคำสั่ง <code>npx hyperframes ...</code> และ Node.js จะโหลดตัวล่าสุดให้เองตอนใช้ครั้งแรก แต่ skill ของมันต้องติดตั้งเพิ่ม ถ้าไม่มี skill AI จะไม่รู้กติกาที่ถูกต้องของ HyperFrames และต้องเดาเอาเอง</p>
 <p>ตัวอย่างจริง: ตอนทำคลิปเวอร์ชันสอง เครื่องยังไม่มี skill <code>/media-use</code> AI เลยปรับสีด้วยการเขียนโค้ด CSS เอง ซึ่งไม่ใช่วิธีที่ HyperFrames แนะนำ พอติดตั้ง skill แล้วสั่งใหม่ AI ใช้ preset มาตรฐาน และปรับต่อใน editor ได้</p>
@@ -242,7 +223,7 @@ claude plugin install hyperframes@hyperframes</code></pre></div>
 <li>คำสั่ง <code>npx skills update heygen-com/hyperframes</code> มักใช้ไม่ได้ ให้ใช้ <code>npx hyperframes skills update</code> แทน</li>
 </ul></section>
 <section class="subchapter" id="ready"><h3>เช็คความพร้อมของเครื่อง</h3>
-<p>เมื่อติดตั้งเครื่องมือและ skill ชุดหลักแล้ว ให้เช็กว่าเครื่องพร้อมทำงานจริง ตัวอย่างในส่วนนี้มาจากการรันบน MacBook Air M5 เครื่องใหม่ก็ต้องติดตั้งและเช็กแบบเดียวกัน ของเหล่านี้ไม่ได้มากับเครื่องจากโรงงาน</p>
+<p>เมื่อติดตั้งเครื่องมือและ skill ชุดหลักแล้ว (จากทางที่ง่ายที่สุดหรือทางสำรอง) ให้เช็กว่าเครื่องพร้อมทำงานจริง ตัวอย่างในส่วนนี้มาจากการรันบน MacBook Air M5 เครื่องใหม่ก็ต้องติดตั้งและเช็กแบบเดียวกัน ของเหล่านี้ไม่ได้มากับเครื่องจากโรงงาน</p>
 <p>รันคำสั่งนี้ใน Terminal:</p>
 <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx hyperframes doctor</code></pre></div>
 <p>ตัวที่ต้องผ่านมีสามอย่าง: Node.js เวอร์ชัน 22.19 ขึ้นไป, FFmpeg และ FFprobe, และ Chrome แบบ headless ซึ่ง HyperFrames จะดาวน์โหลดเก็บไว้ในแคชของตัวเอง ไม่ต้องลง Chrome แยก ถ้าครบทั้งสามอย่าง จะขึ้นว่า <code>Required checks passed</code></p>

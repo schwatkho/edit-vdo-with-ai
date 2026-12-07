@@ -632,11 +632,6 @@ html.light .foot-logo-white { display: none; }
 }
 .recommend p { margin: 0 0 12px; }
 .recommend .codeblock { margin: 8px 0 4px; }
-.fallback-title {
-  font-family: var(--font-sub);
-  font-size: 1.15rem;
-  margin: 0 0 12px;
-}
 
 .setup-guide {
   margin: 20px 0 0;
@@ -662,4 +657,19 @@ html.light .foot-logo-white { display: none; }
 .callout-inline { margin: 10px 0 4px; padding: 10px 14px; border-radius: var(--r-md, 12px); background: var(--surface-peach); border: 1px solid color-mix(in srgb, var(--v) 22%, transparent); font-size: .95rem; line-height: 1.6; }
 .callout-inline--warn { margin: 16px 0 8px; }
 .muted-note { font-size: .88rem; color: var(--t2); margin: 8px 0 4px !important; }
+.callout-inline--req { margin: 0 0 22px; }
+.fallback-details { margin-top: 8px; }
+.fallback-details > summary {
+  cursor: pointer;
+  font-family: var(--font-sub);
+  font-size: 1rem;
+  color: var(--t2);
+  padding: 8px 0 10px;
+  list-style: none;
+}
+.fallback-details > summary::-webkit-details-marker { display: none; }
+.fallback-details > summary::before { content: "▸ "; color: var(--v); }
+.fallback-details[open] > summary::before { content: "▾ "; }
+.fallback-details > summary:hover { color: var(--t); }
+
 .codeblock pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; border-radius: 0; }

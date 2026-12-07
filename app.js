@@ -83,4 +83,13 @@
   }
   setActive();
   window.addEventListener("scroll", setActive, { passive: true });
+
+  // Open the Terminal fallback if someone follows #terminal-fallback
+  function openFallbackFromHash() {
+    if (location.hash !== "#terminal-fallback") return;
+    const details = document.querySelector("#terminal-fallback details");
+    if (details) details.open = true;
+  }
+  window.addEventListener("hashchange", openFallbackFromHash);
+  openFallbackFromHash();
 })();
