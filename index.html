@@ -105,6 +105,14 @@
 <div class="prop"><dt>Prompt</dt><dd>ข้อความที่เราพิมพ์สั่ง AI</dd></div>
 </dl></article>
 <article class="chapter" id="setup"><h2>บทที่ 1 เตรียมเครื่อง</h2><p>ทำบทนี้ครั้งเดียวต่อเครื่อง ตัวอย่างในบทเรียนใช้ Mac ส่วน Windows ใช้หลักเดียวกันแต่คำสั่งติดตั้งบางตัวต่างกัน</p>
+<div class="recommend">
+<p class="recommend__badge">ทางลัดที่แนะนำบน Mac</p>
+<h3 class="recommend__title">ให้สคริปต์เช็กและติดตั้งให้</h3>
+<p>ถ้าใช้ Mac รันคำสั่งเดียวด้านล่างได้ สคริปต์จะเช็กของที่มีอยู่แล้ว แล้วติดตั้งเฉพาะตัวที่ยังไม่มีหรือเวอร์ชันต่ำเกินไป (Homebrew, Node.js ตั้งแต่ v22.19, FFmpeg, Claude Code และ skill ของ HyperFrames) ตอนติดตั้ง Homebrew เครื่องจะถามรหัสผ่าน Mac (รหัสที่ใช้ปลดล็อกเครื่อง) หลังจบแล้วต้องล็อกอิน Claude เองโดยพิมพ์ <code>claude</code> ใน Terminal</p>
+<p>อ่านสคริปต์ก่อนรันได้ที่ <a href="setup.sh">setup.sh</a> หรือเปิด <a href="https://schwatkho.github.io/edit-vdo-with-ai/setup.sh" rel="noopener noreferrer" target="_blank">https://schwatkho.github.io/edit-vdo-with-ai/setup.sh</a></p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>curl -fsSL https://schwatkho.github.io/edit-vdo-with-ai/setup.sh | bash</code></pre></div>
+</div>
+<h3 class="fallback-title">ลงเองทีละตัว</h3>
 <aside class="callout callout--checks" role="note">
 <div class="callout__icon" aria-hidden="true">!</div>
 <p class="callout__lead">เช็คก่อนว่ามีหรือยัง</p>

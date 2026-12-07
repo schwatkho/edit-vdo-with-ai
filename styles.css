@@ -603,3 +603,37 @@ html.light .foot-logo-white { display: none; }
 .callout--checks .codeblock pre { max-height: none; padding: 12px 14px; }
 .steps .codeblock { margin: 10px 0 12px; }
 .steps .codeblock pre { max-height: none; padding: 12px 14px; }
+
+/* Recommended auto-setup path in บทที่ 1 */
+.recommend {
+  background: var(--surface-cream);
+  border: 1px solid color-mix(in srgb, var(--v) 28%, var(--bd));
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh2);
+  padding: 20px 22px 16px;
+  margin: 0 0 28px;
+}
+.recommend__badge {
+  display: inline-flex;
+  font-family: var(--font-sub);
+  font-size: .8rem;
+  color: var(--v);
+  background: var(--surface-peach);
+  border: 1px solid color-mix(in srgb, var(--v) 22%, transparent);
+  padding: 4px 12px 5px;
+  border-radius: var(--r-pill);
+  margin: 0 0 10px;
+}
+.recommend__title {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  letter-spacing: -.02em;
+  margin: 0 0 10px;
+}
+.recommend p { margin: 0 0 12px; }
+.recommend .codeblock { margin: 8px 0 4px; }
+.fallback-title {
+  font-family: var(--font-sub);
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}

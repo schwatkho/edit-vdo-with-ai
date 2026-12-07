@@ -18,3 +18,12 @@ Live: https://schwatkho.github.io/edit-vdo-with-ai/
 ## สี
 
 โทนส้มตามแบรนด์ popcont / [popcont.ai](https://popcont.ai): หลัก `#FE5E15`, พื้นอุ่น `#f7f6f4`, น้ำเงิน `#1E51E5`, เหลือง `#F5A623`
+
+
+## ติดตั้งเครื่องมือบน Mac อัตโนมัติ
+
+สคริปต์ `setup.sh` เช็กแล้วติดตั้งเฉพาะตัวที่ยังไม่มีหรือเวอร์ชันต่ำเกินไป
+
+```bash
+curl -fsSL https://schwatkho.github.io/edit-vdo-with-ai/setup.sh | bash
+```
