@@ -746,3 +746,13 @@ html.light .foot-logo-white { display: none; }
   .glossary__list { grid-template-columns: 1fr; }
 }
 
+
+/* made with love by */
+.made-by { display: flex; justify-content: center; padding: 48px 20px 8px; }
+.made-by__card { background: var(--s1); border: 1px solid var(--bd2); border-radius: 28px; box-shadow: var(--sh); padding: 28px 48px; text-align: center; max-width: 520px; width: 100%; }
+.made-by__card p { margin: 0; }
+.made-by__label { font-family: var(--font-sub); color: var(--t3); font-size: .95rem; letter-spacing: .02em; }
+.made-by__name { font-family: var(--font-head); color: var(--t1); font-size: 1.7rem; font-weight: 700; margin-top: 10px !important; }
+.made-by__en { font-family: var(--font-sub); color: var(--t2); font-size: 1.05rem; margin-top: 8px !important; }
+.made-by__role { color: var(--v); font-size: 1rem; margin-top: 14px !important; }
+@media (max-width: 560px) { .made-by__card { padding: 24px 22px; } .made-by__name { font-size: 1.4rem; } }
