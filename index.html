@@ -113,7 +113,14 @@
 <p>สคริปต์ <a href="setup-nosudo.sh">setup-nosudo.sh</a> ลงทุกอย่างในโฟลเดอร์ <code>~/.local</code> ของคุณเอง ได้แก่ Node.js, FFmpeg และ FFprobe แล้วติดตั้ง skill ของ HyperFrames และรัน doctor ตรวจท้ายสุด ตามเอกสารของ Anthropic โหมด Code ในแอปมี Claude Code ในตัว ไม่ต้องลงคำสั่ง <code>claude</code> เพิ่ม (<a href="https://code.claude.com/docs/en/desktop-quickstart" rel="noopener noreferrer" target="_blank">desktop-quickstart</a>) ส่วนพรอมต์ด้านล่างบอกให้ Claude อ่านสคริปต์ให้ครบก่อนรัน คุณเปิดอ่านเองก่อนได้ที่ลิงก์เดียวกัน</p>
 <div class="setup-guide">
 <h3>วิธีทำทีละขั้น</h3>
-<!--NEWVIDEO-->
+<figure class="demo-video">
+<video controls playsinline preload="metadata" poster="demo/setup-nosudo-demo-poster.jpg" width="1920" height="1080">
+<source src="demo/setup-nosudo-demo.mp4" type="video/mp4">
+เบราว์เซอร์นี้เล่นวิดีโอไม่ได้ ดาวน์โหลดไฟล์ได้ที่ <a href="demo/setup-nosudo-demo.mp4">demo/setup-nosudo-demo.mp4</a>
+</video>
+<figcaption>วิดีโอตัวอย่างทางที่ง่ายที่สุด ตั้งแต่ดาวน์โหลด Claude Desktop ไปจนถึงพิมพ์ /hyp แล้วเห็น /hyperframes (ภาพจำลองด้วยกราฟิก ไม่ใช่การอัดหน้าจอจริง หน้าตาแอปและข้อความขออนุญาตเป็นแบบจำลอง เลขเวอร์ชันและคำตอบของ Claude เป็นตัวอย่าง) ความยาว 1 นาที 39 วินาที ไม่มีเสียง</figcaption>
+</figure>
+
 <ol class="steps guide-steps">
 <li><span class="step__n" aria-hidden="true">1</span><div><div class="step__title">ดาวน์โหลด Claude Desktop</div><div class="step__detail">เปิดเว็บ <a href="https://claude.com/download" rel="noopener noreferrer" target="_blank">claude.com/download</a> เลือกเวอร์ชัน macOS แล้วกด Download จะได้ไฟล์ติดตั้งนามสกุล .dmg ตัวเดียวใช้ได้ทั้ง Mac ชิป Apple และ Mac Intel ต้องใช้ macOS 13 (Ventura) ขึ้นไป</div></div></li>
 <li><span class="step__n" aria-hidden="true">2</span><div><div class="step__title">ลาก Claude ไปไว้ในโฟลเดอร์ Applications</div><div class="step__detail">ดับเบิลคลิกไฟล์ .dmg ที่โหลดมา จะมีหน้าต่างขึ้นมาให้ลากไอคอน Claude ไปวางบนโฟลเดอร์ Applications จากนั้นเปิด Claude จาก Applications (หรือ Launchpad) ถ้า macOS ถามยืนยันว่าจะเปิดแอปที่ดาวน์โหลดมา ให้กด Open (เปิด)</div></div></li>
