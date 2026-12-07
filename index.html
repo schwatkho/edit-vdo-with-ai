@@ -73,7 +73,7 @@
 <li><a href="#transcript">บทที่ 5 ถอดเสียงด้วย Whisper</a></li>
 <li><a href="#script">บทที่ 6 เขียนบทโดยใช้เสียงเป็นแกน</a></li>
 <li><a href="#explainer">บทที่ 7 ทำ explainer และเวอร์ชัน 2 จากคลิปตัวอย่าง</a></li>
-<li><a href="#grade">บทที่ 8 ปรับโทนด้วย /media-use</a></li>
+<li><a href="#grade">บทที่ 8 ปรับโทนสีให้ดูเป็นหนัง</a></li>
 <li><a href="#editor">บทที่ 9 แก้เองใน HyperFrames editor</a></li>
 <li><a href="#mistakes">บทที่ 10 ข้อผิดพลาดที่พบบ่อย</a></li>
 <li><a href="#render">บทที่ 11 Render และเช็กลิสต์ก่อนส่งงาน</a></li>
@@ -370,7 +370,7 @@
 <p>ตัวอย่าง reference สไตล์ที่ AI ดึงออกมาจากคลิปตัวอย่างในเคสจริง:</p>
 <div class="table-wrap"><table><thead><tr><th>สิ่งที่เห็นในคลิปตัวอย่าง</th><th>สิ่งที่เอามาใช้กับคลิปเรา</th></tr></thead><tbody><tr><td>ซับขึ้นทีละคำ บรรทัดเล็กนำแล้วตามด้วยคำใหญ่ 1 คำ ไม่มีกล่องรองพื้น</td><td>ซับซ้อนบรรทัด ใช้เงาบางๆ วางในที่ว่างเหนือหัวคนดู</td></tr><tr><td>สีเน้นสีเดียว ฟอนต์ serif ตัวเอียงสำหรับคำภาษาอังกฤษ</td><td>เน้นคำเดียวต่อบรรทัดด้วยสีเหลือง คำอังกฤษใช้ serif เอียง</td></tr><tr><td>การ์ดชื่อเรื่อง ภาพขาวดำ แผ่นกระจกฝ้า</td><td>การ์ดชื่องานขาวดำ ซ้อนแผ่นกระจกฝ้า</td></tr><tr><td>ตัดแบบ hard cut ไม่มีทรานซิชันหวือหวา</td><td>ตัดชนตรงๆ เหลือแค่ซูมช้าๆ และซูมกระแทกตามจังหวะคำพูด</td></tr><tr><td>โทนมืด คอนทราสต์สูง ขอบมืด</td><td>ปรับโทนเป็นแบบ cinematic (บทที่ 8)</td></tr></tbody></table></div>
 <p>แบบฝึกบทที่ 7: เลือกคลิปตัวอย่าง 1 คลิป ให้ AI สรุป reference สไตล์ 5 ข้อ แล้วทำเวอร์ชัน 2 วางเทียบกับเวอร์ชันแรก</p></section></article>
-<article class="chapter" id="grade"><h2>บทที่ 8 ปรับโทนด้วย /media-use</h2>
+<article class="chapter" id="grade"><h2>บทที่ 8 ปรับโทนสีให้ดูเป็นหนัง</h2>
 <details class="glossary" open><summary>ศัพท์ต้องรู้ในบทนี้</summary><dl class="glossary__list"><div class="glossary__item"><dt>/media-use</dt><dd>skill สำหรับงานภาพและเสียง โดยเฉพาะการปรับโทนสีตามวิธีของ HyperFrames ให้ใช้วิธีของ HyperFrames ทุกครั้งที่ปรับโทน อย่าให้ AI เดาวิธีเอง</dd></div><div class="glossary__item"><dt>preset <span class="glossary__reading">พรีเซ็ต</span></dt><dd>ชุดค่าสีสำเร็จรูป เช่น deep-contrast หรือ mono-clean ปรับความแรงได้ แล้วแก้ต่อในแผง Grade ได้ เหมือนฟิลเตอร์รูปที่ยังหมุนความเข้มได้ ไม่ใช่ค่าตายตัว</dd></div><div class="glossary__item"><dt>แผง Grade <span class="glossary__reading">เกรด</span></dt><dd>แผงปรับสีใน editor มีค่าอย่างคอนทราสต์ ไฮไลต์ เงา และความอบอุ่นของสี ใช้ต่อจาก preset เพื่อเกลาโทนให้ผิวคนยังดูธรรมชาติ</dd></div><div class="glossary__item"><dt>CSS filter</dt><dd>วิธีปรับสีแบบเขียนโค้ดทับภาพเอง ใช้ได้แต่ไม่ใช่วิธีมาตรฐานของ HyperFrames แก้ต่อยากและเทียบก่อน-หลังไม่สะดวก บทนี้ห้ามใช้วิธีนี้</dd></div><div class="glossary__item"><dt>vignette <span class="glossary__reading">วิกเน็ตต์</span></dt><dd>การทำขอบภาพมืดลงเล็กน้อย เพื่อดึงสายตาเข้ากลางเฟรม อย่าให้ AI วาดกรอบมืดเป็นกล่องทับภาพ ให้ปรับผ่าน preset หรือแผง Grade</dd></div></dl></details>
 <p>HyperFrames มีระบบปรับสีของตัวเอง และ skill <code>/media-use</code> รู้วิธีใช้ จุดสำคัญที่ต้องสอน AI (และนักเรียน) คือใช้ preset และแผง Grade ไม่ใช่ให้ AI เขียน CSS filter หรือวาดขอบมืดเองเป็น div</p>
 <div class="table-wrap"><table><thead><tr><th>วิธี</th><th>ผลที่ได้</th></tr></thead><tbody><tr><td>CSS filter ที่ AI เขียนเอง</td><td>ใช้ได้ แต่ไม่ใช่วิธีมาตรฐาน แก้ต่อใน editor ยาก และไม่มีขั้นตอนตรวจก่อน/หลัง</td></tr><tr><td>preset ของ /media-use</td><td>ค่าบันทึกในแอตทริบิวต์ <code>data-color-grading</code> ของวิดีโอแต่ละตัว เปิดดูและปรับต่อในแผง Grade ได้ มีขั้นตอนถ่ายภาพก่อนและหลังมาเทียบ</td></tr></tbody></table></div>
