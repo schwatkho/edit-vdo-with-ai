@@ -64,6 +64,7 @@
 <li><a href="#intro">จากศูนย์ถึงสไตล์ของตัวเอง</a></li>
 <li><a href="#setup">บทที่ 1 เตรียมเครื่อง</a></li>
 <li><a href="#skills">บทที่ 2 ติดตั้ง HyperFrames และ skill</a></li>
+<li class="depth-1"><a href="#ready">เช็คความพร้อมของเครื่อง</a></li>
 <li><a href="#drive">บทที่ 3 เตรียมคลิปใน Google Drive</a></li>
 <li class="depth-1"><a href="#specs">เลือกสเปกตามปลายทาง</a></li>
 <li class="depth-1"><a href="#limits">ข้อจำกัดของคลิปและคำแนะนำ</a></li>
@@ -108,7 +109,7 @@
 <div class="recommend">
 <p class="recommend__badge">ทางลัดที่แนะนำบน Mac</p>
 <h3 class="recommend__title">ให้สคริปต์เช็กและติดตั้งให้</h3>
-<p>ถ้าใช้ Mac รันคำสั่งเดียวด้านล่างได้ สคริปต์จะเช็กของที่มีอยู่แล้ว แล้วติดตั้งเฉพาะตัวที่ยังไม่มีหรือเวอร์ชันต่ำเกินไป (Homebrew, Node.js ตั้งแต่ v22.19, FFmpeg, Claude Code และ skill ของ HyperFrames) ตอนติดตั้ง Homebrew เครื่องจะถามรหัสผ่าน Mac (รหัสที่ใช้ปลดล็อกเครื่อง) หลังจบแล้วต้องล็อกอิน Claude เองโดยพิมพ์ <code>claude</code> ใน Terminal</p>
+<p>ถ้าใช้ Mac รันคำสั่งเดียวด้านล่างได้ สคริปต์จะเช็กของที่มีอยู่แล้ว แล้วติดตั้งเฉพาะตัวที่ยังไม่มีหรือเวอร์ชันต่ำเกินไป (Homebrew, Node.js ตั้งแต่ v22.19, FFmpeg, whisper-cpp, Claude Code และ skill ของ HyperFrames แล้วรัน doctor ท้ายสุด) ตอนติดตั้ง Homebrew เครื่องจะถามรหัสผ่าน Mac (รหัสที่ใช้ปลดล็อกเครื่อง) หลังจบแล้วต้องล็อกอิน Claude เองโดยพิมพ์ <code>claude</code> ใน Terminal</p>
 <p>อ่านสคริปต์ก่อนรันได้ที่ <a href="setup.sh">setup.sh</a> หรือเปิด <a href="https://schwatkho.github.io/edit-vdo-with-ai/setup.sh" rel="noopener noreferrer" target="_blank">https://schwatkho.github.io/edit-vdo-with-ai/setup.sh</a></p>
 <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>curl -fsSL https://schwatkho.github.io/edit-vdo-with-ai/setup.sh | bash</code></pre></div>
 </div>
@@ -166,6 +167,23 @@ claude plugin install hyperframes@hyperframes</code></pre></div>
 <li>ทดสอบด้วยการพิมพ์ <code>/hyperframes</code> ใน Claude Code ถ้าขึ้นเป็นตัวเลือก แปลว่าติดตั้งแล้ว</li>
 <li>คำสั่ง <code>npx skills update heygen-com/hyperframes</code> มักใช้ไม่ได้ ให้ใช้ <code>npx hyperframes skills update</code> แทน</li>
 </ul></section>
+<section class="subchapter" id="ready"><h3>เช็คความพร้อมของเครื่อง</h3>
+<p>เมื่อติดตั้งเครื่องมือและ skill ชุดหลักแล้ว ให้เช็กว่าเครื่องพร้อมทำงานจริง ตัวอย่างในส่วนนี้มาจากการรันบน MacBook Air M5 เครื่องใหม่ก็ต้องติดตั้งและเช็กแบบเดียวกัน ของเหล่านี้ไม่ได้มากับเครื่องจากโรงงาน</p>
+<p>รันคำสั่งนี้ใน Terminal:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx hyperframes doctor</code></pre></div>
+<p>ตัวที่ต้องผ่านมีสามอย่าง: Node.js เวอร์ชัน 22.19 ขึ้นไป, FFmpeg และ FFprobe, และ Chrome แบบ headless ซึ่ง HyperFrames จะดาวน์โหลดเก็บไว้ในแคชของตัวเอง ไม่ต้องลง Chrome แยก ถ้าครบทั้งสามอย่าง จะขึ้นว่า <code>Required checks passed</code></p>
+<p>บรรทัดที่ขึ้นด้วย <code>!</code> เป็นตัวเลือก ไม่มีก็เรียนต่อได้ รายละเอียดอยู่ในตารางด้านล่าง</p>
+<p>จากนั้นเช็ก skill:</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx hyperframes skills check</code></pre></div>
+<p>ชุดหลักควรขึ้นว่าเป็น current ตัวเสริมที่ขึ้นว่า available on demand เช่น figma, remotion-to-hyperframes และ slideshow ยังไม่ต้องลงตอนนี้ ถ้าจะใช้ค่อยติดตั้งทีหลังด้วย <code>npx hyperframes skills update &lt;name&gt;</code> เช่น</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx hyperframes skills update slideshow</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>รายการ</th><th>ใช้ทำอะไร</th><th>ในคลาสนี้</th></tr></thead><tbody>
+<tr><td>whisper-cpp</td><td>ถอดเสียงพูดเป็นข้อความสำหรับทำซับ</td><td>แนะนำให้ติดตั้งด้วย <code>brew install whisper-cpp</code> ไฟล์โมเดลจะดาวน์โหลดแยก หรือดาวน์โหลดตอนใช้ครั้งแรก</td></tr>
+<tr><td>Kokoro (เสียงพากย์ในเครื่อง)</td><td>สร้างเสียงพากย์ในเครื่อง</td><td>ไม่ต้องใช้ ให้ใช้ ElevenLabs แล้วส่งออกไฟล์เสียง ใส่ในโฟลเดอร์โปรเจกต์ แล้วบอก Claude ว่าไฟล์นี้คือเสียงพากย์</td></tr>
+<tr><td>MusicGen (เพลงพื้นหลังในเครื่อง)</td><td>สร้างเพลงประกอบในเครื่อง</td><td>ไม่ต้องใช้ ให้ใช้ Suno แล้วส่งออกเป็น MP3 หรือ WAV ใส่ในโฟลเดอร์โปรเจกต์ แล้วบอก Claude ว่าไฟล์นี้คือเพลงพื้นหลัง</td></tr>
+<tr><td>Docker</td><td>รันโปรแกรมในคอนเทนเนอร์</td><td>ไม่ต้องใช้ในคลาสนี้</td></tr>
+</tbody></table></div>
+</section>
 <p>แบบฝึกบทที่ 2: ติดตั้ง skill ชุดหลัก รัน <code>skills check</code> ให้ผ่าน แล้วถาม Claude Code ว่า “ตอนนี้คุณมี skill ของ HyperFrames อะไรบ้าง”</p></article>
 <article class="chapter" id="drive"><h2>บทที่ 3 เตรียมคลิปใน Google Drive</h2><p>สร้างโฟลเดอร์ใน Google Drive โยนคลิปดิบลงไป แล้วให้ Claude Code ทำงานในโฟลเดอร์นั้น ถ่ายจากมือถือแล้วอัปโหลดผ่านแอป Drive ได้เลย ไม่ต้องใช้สายโอนไฟล์</p>
 <ol class="steps">

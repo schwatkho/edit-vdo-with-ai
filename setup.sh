@@ -74,6 +74,8 @@ ST_NODE="❌"; VER_NODE="—"; NOTE_NODE=""
 ST_FFMPEG="❌"; VER_FFMPEG="—"; NOTE_FFMPEG=""
 ST_CLAUDE="❌"; VER_CLAUDE="—"; NOTE_CLAUDE=""
 ST_SKILLS="❌"; VER_SKILLS="—"; NOTE_SKILLS=""
+ST_WHISPER="❌"; VER_WHISPER="—"; NOTE_WHISPER=""
+ST_DOCTOR="❌"; VER_DOCTOR="—"; NOTE_DOCTOR=""
 
 cmd_exists() { command -v "$1" >/dev/null 2>&1; }
 
@@ -157,7 +159,7 @@ persist_local_bin() {
 # ============================================================
 # 1. Homebrew
 # ============================================================
-step "1/5 Homebrew"
+step "1/7 Homebrew"
 ensure_brew_in_session
 if cmd_exists brew; then
   VER_BREW="$(brew -v 2>/dev/null | head -n 1)"
@@ -189,7 +191,7 @@ fi
 # ============================================================
 # 2. Node.js >= 22.19
 # ============================================================
-step "2/5 Node.js (ต้อง / need v${MIN_NODE}+)"
+step "2/7 Node.js (ต้อง / need v${MIN_NODE}+)"
 
 node_current() {
   if cmd_exists node; then
@@ -257,7 +259,7 @@ fi
 # ============================================================
 # 3. FFmpeg
 # ============================================================
-step "3/5 FFmpeg"
+step "3/7 FFmpeg"
 if cmd_exists ffmpeg; then
   VER_FFMPEG="$(ffmpeg -version 2>/dev/null | head -n 1)"
   ST_FFMPEG="✅"
@@ -289,9 +291,59 @@ else
 fi
 
 # ============================================================
-# 4. Claude Code (official native installer)
+# 4. whisper-cpp (recommended for subtitles)
 # ============================================================
-step "4/5 Claude Code"
+step "4/7 whisper-cpp"
+
+whisper_cmd() {
+  if cmd_exists whisper-cli; then
+    printf '%s' whisper-cli
+  elif cmd_exists whisper-cpp; then
+    printf '%s' whisper-cpp
+  elif cmd_exists whisper; then
+    printf '%s' whisper
+  fi
+}
+
+wcmd="$(whisper_cmd)"
+if [ -n "$wcmd" ]; then
+  VER_WHISPER="$("$wcmd" --version 2>&1 | head -n 1)"
+  [ -n "$VER_WHISPER" ] || VER_WHISPER="$wcmd"
+  ST_WHISPER="✅"
+  NOTE_WHISPER="มีอยู่แล้ว / already installed"
+  ok "มีอยู่แล้ว / already installed: $VER_WHISPER"
+else
+  if ! cmd_exists brew; then
+    NOTE_WHISPER="ข้าม เพราะยังไม่มี Homebrew / skipped — Homebrew is required first"
+    warn "$NOTE_WHISPER"
+  else
+    note "ยังไม่มี — กำลังติดตั้ง / not found — installing with brew install whisper-cpp"
+    note "ไฟล์โมเดลจะดาวน์โหลดแยก หรือตอนใช้ครั้งแรก / model files download separately or on first use"
+    if brew install whisper-cpp; then
+      ensure_brew_in_session
+      hash -r 2>/dev/null
+      wcmd="$(whisper_cmd)"
+      if [ -n "$wcmd" ]; then
+        VER_WHISPER="$("$wcmd" --version 2>&1 | head -n 1)"
+        [ -n "$VER_WHISPER" ] || VER_WHISPER="$wcmd"
+        ST_WHISPER="✅"
+        NOTE_WHISPER="ติดตั้งแล้ว / installed"
+        ok "ติดตั้งแล้ว / installed: $VER_WHISPER"
+      else
+        NOTE_WHISPER="ติดตั้งแล้วแต่ยังหาคำสั่งไม่เจอใน PATH / installed but command not on PATH"
+        warn "$NOTE_WHISPER"
+      fi
+    else
+      NOTE_WHISPER="ติดตั้งไม่สำเร็จ / install failed"
+      warn "$NOTE_WHISPER"
+    fi
+  fi
+fi
+
+# ============================================================
+# 5. Claude Code (official native installer)
+# ============================================================
+step "5/7 Claude Code"
 persist_local_bin
 if cmd_exists claude; then
   VER_CLAUDE="$(claude --version 2>/dev/null | head -n 1)"
@@ -322,7 +374,7 @@ fi
 # ============================================================
 # 5. HyperFrames skills
 # ============================================================
-step "5/5 HyperFrames skills"
+step "6/7 HyperFrames skills"
 if ! cmd_exists npx; then
   NOTE_SKILLS="ข้าม เพราะยังไม่มี npx (ต้องมี Node.js ก่อน) / skipped — npx needs Node.js first"
   warn "$NOTE_SKILLS"
@@ -349,8 +401,40 @@ else
 fi
 
 # ============================================================
+# 7. hyperframes doctor
+# ============================================================
+step "7/7 npx hyperframes doctor"
+if ! cmd_exists npx; then
+  NOTE_DOCTOR="ข้าม เพราะยังไม่มี npx (ต้องมี Node.js ก่อน) / skipped — npx needs Node.js first"
+  warn "$NOTE_DOCTOR"
+else
+  note "กำลังรัน / running: npx hyperframes doctor"
+  note "ตัวที่ต้องผ่าน / required: Node.js 22.19+, FFmpeg/FFprobe, Chrome headless"
+  doctor_log="$(mktemp -t hf-doctor.XXXXXX)"
+  if npx --yes hyperframes doctor 2>&1 | tee "$doctor_log"; then
+    doctor_ok=0
+  else
+    doctor_ok=1
+  fi
+  if grep -q "Required checks passed" "$doctor_log" 2>/dev/null; then
+    ST_DOCTOR="✅"
+    VER_DOCTOR="Required checks passed"
+    NOTE_DOCTOR="ตัวที่จำเป็นผ่านแล้ว / required checks passed (บรรทัด ! เป็นตัวเลือก / ! lines are optional)"
+    ok "$NOTE_DOCTOR"
+  else
+    ST_DOCTOR="❌"
+    VER_DOCTOR="required checks ไม่ผ่าน / failed"
+    NOTE_DOCTOR="ยังมีตัวที่จำเป็นไม่ผ่าน / a required check failed — ดูผลด้านบน / see output above"
+    warn "$NOTE_DOCTOR"
+  fi
+  rm -f "$doctor_log"
+  : "$doctor_ok"
+fi
+
+# ============================================================
 # Summary
 # ============================================================
+
 printf '\n%s' ""
 info "=================================================="
 info "สรุป / Summary"
@@ -363,6 +447,8 @@ printf '%-4s %-18s %s\n' "$ST_NODE" "Node.js" "$VER_NODE"
 printf '%-4s %-18s %s\n' "$ST_FFMPEG" "FFmpeg" "$VER_FFMPEG"
 printf '%-4s %-18s %s\n' "$ST_CLAUDE" "Claude Code" "$VER_CLAUDE"
 printf '%-4s %-18s %s\n' "$ST_SKILLS" "HyperFrames skills" "$VER_SKILLS"
+printf '%-4s %-18s %s\n' "$ST_WHISPER" "whisper-cpp" "$VER_WHISPER"
+printf '%-4s %-18s %s\n' "$ST_DOCTOR" "hyperframes doctor" "$VER_DOCTOR"
 printf '%s\n' "--------------------------------------------------"
 
 if [ -n "$NOTE_BREW" ]; then note "Homebrew: $NOTE_BREW"; fi
@@ -370,6 +456,8 @@ if [ -n "$NOTE_NODE" ]; then note "Node.js: $NOTE_NODE"; fi
 if [ -n "$NOTE_FFMPEG" ]; then note "FFmpeg: $NOTE_FFMPEG"; fi
 if [ -n "$NOTE_CLAUDE" ]; then note "Claude Code: $NOTE_CLAUDE"; fi
 if [ -n "$NOTE_SKILLS" ]; then note "HyperFrames skills: $NOTE_SKILLS"; fi
+if [ -n "$NOTE_WHISPER" ]; then note "whisper-cpp: $NOTE_WHISPER"; fi
+if [ -n "$NOTE_DOCTOR" ]; then note "doctor: $NOTE_DOCTOR"; fi
 
 info ""
 info "ขั้นถัดไป / Next:"
@@ -377,10 +465,9 @@ info "  1. เปิด Terminal ใหม่ถ้าเพิ่งติด�
 info "     Open a new Terminal if you just installed Homebrew or Claude Code."
 info "  2. ล็อกอิน Claude เองด้วยคำสั่ง / Sign in to Claude yourself:"
 info "       claude"
-info "  3. รัน / Then run:  npx hyperframes doctor"
 info ""
 
-if [ "$ST_BREW" = "✅" ] && [ "$ST_NODE" = "✅" ] && [ "$ST_FFMPEG" = "✅" ] && [ "$ST_CLAUDE" = "✅" ] && [ "$ST_SKILLS" = "✅" ]; then
+if [ "$ST_BREW" = "✅" ] && [ "$ST_NODE" = "✅" ] && [ "$ST_FFMPEG" = "✅" ] && [ "$ST_WHISPER" = "✅" ] && [ "$ST_CLAUDE" = "✅" ] && [ "$ST_SKILLS" = "✅" ] && [ "$ST_DOCTOR" = "✅" ]; then
   ok "ครบทุกตัวแล้ว / All tools are ready."
   exit 0
 fi
