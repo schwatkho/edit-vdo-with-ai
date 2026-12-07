@@ -655,3 +655,11 @@ html.light .foot-logo-white { display: none; }
 .demo-video{margin:18px 0 26px}
 .demo-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-lg);border:1px solid var(--bd2);background:#1b1613;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .demo-video figcaption{margin-top:10px;font-size:.9rem;color:var(--t2);line-height:1.5}
+
+/* primary (no-Terminal) path */
+.recommend--primary { border-color: var(--v); box-shadow: 0 0 0 2px color-mix(in srgb, var(--v) 18%, transparent), var(--sh2); }
+.recommend--alt { background: transparent; box-shadow: none; border-style: dashed; margin-top: 8px; }
+.callout-inline { margin: 10px 0 4px; padding: 10px 14px; border-radius: var(--r-md, 12px); background: var(--surface-peach); border: 1px solid color-mix(in srgb, var(--v) 22%, transparent); font-size: .95rem; line-height: 1.6; }
+.callout-inline--warn { margin: 16px 0 8px; }
+.muted-note { font-size: .88rem; color: var(--t2); margin: 8px 0 4px !important; }
+.codeblock pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; border-radius: 0; }

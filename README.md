@@ -27,3 +27,7 @@ Live: https://schwatkho.github.io/edit-vdo-with-ai/
 ```bash
 curl -fsSL https://schwatkho.github.io/edit-vdo-with-ai/setup.sh | bash
 ```
+
+## ทางที่ง่ายที่สุด: ให้ Claude Desktop ติดตั้งให้ (ไม่ใช้ sudo / ไม่ใช้ Homebrew)
+
+`setup-nosudo.sh` ลง Node.js (จาก nodejs.org), FFmpeg และ FFprobe (ไบนารีสำเร็จรูป) ลงใน `~/.local` แล้วติดตั้ง skill ของ HyperFrames และรัน doctor นักเรียนเปิดแอป Claude Desktop (แผน Pro ขึ้นไป) เข้าโหมด Code เลือกโฟลเดอร์ แล้ววางพรอมต์ตั้งค่าตามหน้าบทเรียน
