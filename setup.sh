@@ -170,7 +170,9 @@ if cmd_exists brew; then
 else
   note "ยังไม่มี — กำลังติดตั้งจาก brew.sh / not found — installing from brew.sh"
   note "อาจถามรหัสผ่าน Mac / may ask for your Mac password"
-  if NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL "$BREW_INSTALL")"; then
+  # ไม่ตั้ง NONINTERACTIVE: ตัวติดตั้ง Homebrew ต้องถามรหัสผ่านและรอกด Enter เอง
+  # Do not set NONINTERACTIVE: the Homebrew installer must ask for the password (sudo) and wait for Enter.
+  if /bin/bash -c "$(curl -fsSL "$BREW_INSTALL")"; then
     ensure_brew_in_session
     persist_brew_path
     if cmd_exists brew; then

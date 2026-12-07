@@ -650,3 +650,8 @@ html.light .foot-logo-white { display: none; }
 }
 .guide-steps { margin-bottom: 4px; }
 .recommend .guide-steps .codeblock { margin: 10px 0; }
+
+/* demo video */
+.demo-video{margin:18px 0 26px}
+.demo-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-lg);border:1px solid var(--bd2);background:#1b1613;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.demo-video figcaption{margin-top:10px;font-size:.9rem;color:var(--t2);line-height:1.5}
