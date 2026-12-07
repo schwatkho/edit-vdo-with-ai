@@ -637,3 +637,16 @@ html.light .foot-logo-white { display: none; }
   font-size: 1.15rem;
   margin: 0 0 12px;
 }
+
+.setup-guide {
+  margin: 20px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--bd);
+}
+.setup-guide > h3 {
+  font-family: var(--font-sub);
+  font-size: 1.15rem;
+  margin: 12px 0 14px;
+}
+.guide-steps { margin-bottom: 4px; }
+.recommend .guide-steps .codeblock { margin: 10px 0; }

@@ -109,9 +109,24 @@
 <div class="recommend">
 <p class="recommend__badge">ทางลัดที่แนะนำบน Mac</p>
 <h3 class="recommend__title">ให้สคริปต์เช็กและติดตั้งให้</h3>
-<p>ถ้าใช้ Mac รันคำสั่งเดียวด้านล่างได้ สคริปต์จะเช็กของที่มีอยู่แล้ว แล้วติดตั้งเฉพาะตัวที่ยังไม่มีหรือเวอร์ชันต่ำเกินไป (Homebrew, Node.js ตั้งแต่ v22.19, FFmpeg, whisper-cpp, Claude Code และ skill ของ HyperFrames แล้วรัน doctor ท้ายสุด) ตอนติดตั้ง Homebrew เครื่องจะถามรหัสผ่าน Mac (รหัสที่ใช้ปลดล็อกเครื่อง) หลังจบแล้วต้องล็อกอิน Claude เองโดยพิมพ์ <code>claude</code> ใน Terminal</p>
+<p>ถ้าใช้ Mac และเปิดแอป Claude บนเครื่องอยู่แล้ว (ใช้แท็บ Code) ให้รันคำสั่งเดียวด้านล่างได้ สคริปต์จะเช็กของที่มีอยู่แล้ว แล้วติดตั้งเฉพาะตัวที่ยังไม่มีหรือเวอร์ชันต่ำเกินไป ได้แก่ Homebrew, Node.js ตั้งแต่ v22.19, FFmpeg, whisper-cpp และ skill ของ HyperFrames แล้วรัน doctor ท้ายสุด</p>
+<p>ไม่ต้องติดตั้งคำสั่ง <code>claude</code> ใน Terminal คลาสนี้ใช้แอป Claude Desktop ที่แท็บ Code ซึ่งมี Claude Code ในตัว และอ่าน skill จากโฟลเดอร์ <code>~/.claude/skills/</code> บนเครื่องคุณได้เลย ตามเอกสารของ Anthropic Node.js ยังต้องลง เพราะใช้รัน HyperFrames ไม่ใช่เพราะแอป Claude</p>
 <p>อ่านสคริปต์ก่อนรันได้ที่ <a href="setup.sh">setup.sh</a> หรือเปิด <a href="https://schwatkho.github.io/edit-vdo-with-ai/setup.sh" rel="noopener noreferrer" target="_blank">https://schwatkho.github.io/edit-vdo-with-ai/setup.sh</a></p>
 <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>curl -fsSL https://schwatkho.github.io/edit-vdo-with-ai/setup.sh | bash</code></pre></div>
+<div class="setup-guide">
+<h3>วิธีรันทีละขั้น สำหรับคนที่ไม่คุ้น Terminal</h3>
+<ol class="steps guide-steps">
+<li><span class="step__n" aria-hidden="true">1</span><div><div class="step__title">รู้จัก Terminal สั้นๆ</div><div class="step__detail">Terminal คือหน้าต่างสำหรับพิมพ์คำสั่งให้เครื่องทำตาม ใช้แค่ตอนติดตั้งนี้ ไม่ต้องใช้เป็นประจำในคลาส เพราะงานตัดต่อจะคุยในแอป Claude Desktop</div></div></li>
+<li><span class="step__n" aria-hidden="true">2</span><div><div class="step__title">เปิด Terminal</div><div class="step__detail">กด <code>Cmd + Space</code> (ปุ่ม Command กับ Space พร้อมกัน) เพื่อเปิด Spotlight แล้วพิมพ์ว่า Terminal จากนั้นกด Enter หรือเปิดจาก Finder ไปที่ Applications แล้วเข้า Utilities แล้วดับเบิลคลิก Terminal จะมีหน้าต่างพื้นเข้มกับเคอร์เซอร์กระพริบ นั้นคือจุดที่พร้อมพิมพ์คำสั่ง</div></div></li>
+<li><span class="step__n" aria-hidden="true">3</span><div><div class="step__title">คัดลอกคำสั่งแล้ววางใน Terminal</div><div class="step__detail">กดปุ่ม <strong>คัดลอก</strong> ที่กล่องคำสั่งด้านบน คลิกที่หน้าต่าง Terminal แล้วกด <code>Cmd + V</code> เพื่อวางคำสั่ง จากนั้นกด Enter เพื่อเริ่มทำงาน</div></div></li>
+<li><span class="step__n" aria-hidden="true">4</span><div><div class="step__title">ถ้าเครื่องถามรหัสผ่าน</div><div class="step__detail">ตอนติดตั้ง Homebrew เครื่องอาจขอรหัสผ่าน Mac ซึ่งเป็นรหัสเดียวกับที่ใช้ปลดล็อกเครื่อง พิมพ์รหัสนั้นแล้วกด Enter ขณะพิมพ์จะไม่เห็นตัวอักษรหรือจุดปรากฏบนหน้าจอ นั่นเป็นเรื่องปกติ ไม่ใช่เครื่องค้าง ถ้าพิมพ์ผิด ระบบจะให้ลองใหม่</div></div></li>
+<li><span class="step__n" aria-hidden="true">5</span><div><div class="step__title">ถ้าขึ้นว่า Press RETURN to continue</div><div class="step__detail">ให้กด Enter เพื่อไปต่อ อย่าปิดหน้าต่างระหว่างที่สคริปต์ทำงาน โดยประมาณใช้เวลา 5–15 นาที ขึ้นกับเน็ตและความเร็วเครื่อง บางช่วงหน้าจออาจนิ่งเหมือนไม่มีอะไรเกิด ให้รอจนกว่าจะขึ้นตารางสรุป</div></div></li>
+<li><span class="step__n" aria-hidden="true">6</span><div><div class="step__title">ดูว่ารันจบหรือยัง</div><div class="step__detail">งานเสร็จเมื่อ Terminal ขึ้นตารางสรุป มีช่อง ✅ หรือ ❌ ข้างชื่อเครื่องมือ ✅ แปลว่าตัวนั้นพร้อมใช้ ❌ แปลว่าตัวนั้นยังไม่ผ่าน ให้รันคำสั่งเดิมซ้ำอีกครั้ง (คัดลอก วาง กด Enter เหมือนเดิม) ถ้ายังไม่ผ่าน ให้ถ่ายภาพหน้าจอตารางนั้น ส่งให้ผู้สอน</div></div></li>
+<li><span class="step__n" aria-hidden="true">7</span><div><div class="step__title">เปิดแอป Claude ใหม่ แล้วทดสอบ skill</div><div class="step__detail">ออกจากแอป Claude ให้หมดก่อน (Claude &gt; Quit Claude หรือกด <code>Cmd + Q</code>) แล้วเปิดใหม่ เพื่อให้แอปอ่าน skill ที่เพิ่งติดตั้งใน <code>~/.claude/skills/</code> จากนั้นเปิดแท็บ Code เลือกโฟลเดอร์งาน แล้วในช่องพิมพ์ให้พิมพ์ <code>/</code> ดูว่ามี <code>/hyperframes</code> ขึ้นเป็นตัวเลือก ถ้ามี ให้ลองส่งข้อความนี้:</div>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์ทดสอบ</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>/hyperframes ช่วยบอกหน่อยว่าตอนนี้มี skill ของ HyperFrames อะไรบ้าง</code></pre></div>
+<div class="step__detail">ถ้า Claude ตอบรายชื่อ skill ของ HyperFrames แปลว่าพร้อมเรียนต่อ</div></div></li>
+</ol>
+</div>
 </div>
 <h3 class="fallback-title">ลงเองทีละตัว</h3>
 <aside class="callout callout--checks" role="note">
@@ -119,8 +134,8 @@
 <p class="callout__lead">เช็คก่อนว่ามีหรือยัง</p>
 <div class="callout__body">
 <p>Mac ทุกเครื่อง รวมถึงเครื่องใหม่อย่าง MacBook Air M5 ไม่ได้ติดตั้ง Claude Code, Node.js, Homebrew หรือ FFmpeg มาให้จากโรงงาน ไม่ว่าจะเป็นรุ่นหรือชิปไหน คนที่เคยติดตั้งไว้ก่อนแล้วเท่านั้นที่ข้ามขั้นได้ เปิด Terminal แล้วรันคำสั่งเช็กทีละตัวด้านล่าง ถ้าคำสั่งขึ้นเลขเวอร์ชัน ให้ข้ามขั้นติดตั้งของอันนั้นได้เลย ถ้าขึ้นว่า <code>command not found</code> แสดงว่าเครื่องยังไม่มี ต้องติดตั้งในขั้นด้านล่าง</p>
-<p>เช็ก Claude Code</p>
-<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>claude --version</code></pre></div>
+<p>เช็กแอป Claude Desktop: เปิดแอป Claude แล้วเข้าแท็บ Code ได้ก็พอ ไม่ต้องมีคำสั่ง <code>claude</code> ใน Terminal คำสั่งด้านล่างเป็นทางเลือก เฉพาะคนที่ลง CLI ไว้แล้ว</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">ทางเลือก</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>claude --version</code></pre></div>
 <p>เช็ก Node.js ต้องขึ้น v22.19 หรือสูงกว่า ถ้าต่ำกว่านี้ให้อัปเดต</p>
 <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>node -v</code></pre></div>
 <p>เช็ก Homebrew</p>
@@ -130,7 +145,7 @@
 </div>
 </aside>
 <ol class="steps">
-<li><span class="step__n" aria-hidden="true">1</span><div><div class="step__title">ติดตั้ง Claude Code แล้วล็อกอิน</div><div class="step__detail">ดูวิธีที่ <a href="https://code.claude.com/docs" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs</a> ต้องมีแพ็กเกจ Claude ที่ใช้ Claude Code ได้ ทุกครั้งที่ AI จะรันคำสั่ง แอปจะถามก่อน ให้อ่านว่ามันจะทำอะไรแล้วค่อยกดอนุญาต</div></div></li>
+<li><span class="step__n" aria-hidden="true">1</span><div><div class="step__title">เปิดแอป Claude Desktop แล้วล็อกอิน ที่แท็บ Code</div><div class="step__detail">คลาสนี้ใช้แอป Claude บนเครื่อง ที่แท็บ Code ซึ่งมี Claude Code ในตัว ตามเอกสารของ Anthropic ไม่ต้องติดตั้งคำสั่ง <code>claude</code> ใน Terminal ถ้ายังไม่มีแอป ให้ดาวน์โหลดที่ <a href="https://code.claude.com/docs/en/desktop-quickstart" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs/en/desktop-quickstart</a> ต้องมีแพ็กเกจที่เปิดแท็บ Code ได้ ทุกครั้งที่ AI จะรันคำสั่ง แอปจะถามก่อน ให้อ่านว่ามันจะทำอะไรแล้วค่อยกดอนุญาต</div></div></li>
 <li><span class="step__n" aria-hidden="true">2</span><div><div class="step__title">ติดตั้ง Node.js เวอร์ชัน 22.19 ขึ้นไป (มาพร้อม npm)</div><div class="step__detail">ดาวน์โหลดที่ <a href="https://nodejs.org" rel="noopener noreferrer" target="_blank">https://nodejs.org</a> แล้วเช็กด้วย <code>node -v</code> ต้องขึ้น v22.19 หรือสูงกว่า ถ้าติดตั้ง Homebrew แล้ว จะใช้ <code>brew install node</code> ก็ได้ แต่ต้องเช็กเวอร์ชันให้ครบตามนี้ ถ้าต่ำกว่า v22.19 ให้อัปเดต</div></div></li>
 <li><span class="step__n" aria-hidden="true">3</span><div><div class="step__title">ติดตั้ง Homebrew</div><div class="step__detail">Homebrew ใช้ติดตั้งโปรแกรมจากคำสั่งบน Mac ดูวิธีล่าสุดที่ <a href="https://brew.sh" rel="noopener noreferrer" target="_blank">https://brew.sh</a> เปิด Terminal แล้ววางคำสั่งนี้ตามที่เว็บทางการระบุ:</div>
 <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</code></pre></div>
@@ -163,8 +178,8 @@ claude plugin install hyperframes@hyperframes</code></pre></div>
 <section class="subchapter"><h3>เช็กว่าติดตั้งแล้ว</h3><div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>npx hyperframes skills check</code></pre></div>
 <ul class="bullets">
 <li>ถ้าขึ้นว่าขาดหรือเก่า ให้รัน <code>npx hyperframes skills update</code> อีกรอบ</li>
-<li>ถ้า Claude ยังมองไม่เห็น skill ให้เปิด session ใหม่ในแอป</li>
-<li>ทดสอบด้วยการพิมพ์ <code>/hyperframes</code> ใน Claude Code ถ้าขึ้นเป็นตัวเลือก แปลว่าติดตั้งแล้ว</li>
+<li>ถ้าแอป Claude ยังมองไม่เห็น skill ให้ออกจากแอปแล้วเปิดใหม่ จากนั้นเปิดแท็บ Code แล้วเริ่ม session ใหม่</li>
+<li>ทดสอบด้วยการพิมพ์ <code>/hyperframes</code> ในช่องพิมพ์ของแท็บ Code ถ้าขึ้นเป็นตัวเลือก แปลว่าติดตั้งแล้ว</li>
 <li>คำสั่ง <code>npx skills update heygen-com/hyperframes</code> มักใช้ไม่ได้ ให้ใช้ <code>npx hyperframes skills update</code> แทน</li>
 </ul></section>
 <section class="subchapter" id="ready"><h3>เช็คความพร้อมของเครื่อง</h3>

@@ -341,35 +341,65 @@ else
 fi
 
 # ============================================================
-# 5. Claude Code (official native installer)
+# 5. Claude Desktop (Code tab) — CLI is optional
+# Official docs:
+#   https://code.claude.com/docs/en/desktop-quickstart
+#     "The desktop app includes Claude Code, so you don't need
+#      to install Node.js or the CLI to use the Code tab."
+#     "Want `claude` in your terminal: install the CLI separately"
+#   https://code.claude.com/docs/en/desktop
+#     "In the Claude Desktop app, Claude Code is the Code tab."
+#     "Local sessions load your personal skills from ~/.claude/skills/."
 # ============================================================
-step "5/7 Claude Code"
-persist_local_bin
-if cmd_exists claude; then
-  VER_CLAUDE="$(claude --version 2>/dev/null | head -n 1)"
-  ST_CLAUDE="✅"
-  NOTE_CLAUDE="มีอยู่แล้ว / already installed"
-  ok "มีอยู่แล้ว / already installed: $VER_CLAUDE"
-else
-  note "ยังไม่มี — กำลังติดตั้งจากตัวติดตั้งทางการ / not found — official native installer"
-  note "คำสั่ง / command: curl -fsSL $CLAUDE_INSTALL | bash"
-  if curl -fsSL "$CLAUDE_INSTALL" | bash; then
-    persist_local_bin
-    hash -r 2>/dev/null
-    if cmd_exists claude; then
-      VER_CLAUDE="$(claude --version 2>/dev/null | head -n 1)"
-      ST_CLAUDE="✅"
-      NOTE_CLAUDE="ติดตั้งแล้ว / installed"
-      ok "ติดตั้งแล้ว / installed: $VER_CLAUDE"
-    else
-      NOTE_CLAUDE="ติดตั้งแล้วแต่ยังหา claude ไม่เจอใน PATH / installed but not on PATH — เปิด Terminal ใหม่ แล้วรัน claude / open a new Terminal and run claude"
-      warn "$NOTE_CLAUDE"
-    fi
-  else
-    NOTE_CLAUDE="ติดตั้งไม่สำเร็จ / install failed"
-    warn "$NOTE_CLAUDE — ดู https://code.claude.com/docs"
-  fi
+step "5/7 Claude Desktop (แท็บ Code / Code tab)"
+
+desktop_app=""
+if [ -d "/Applications/Claude.app" ]; then
+  desktop_app="/Applications/Claude.app"
+elif [ -d "$HOME/Applications/Claude.app" ]; then
+  desktop_app="$HOME/Applications/Claude.app"
 fi
+
+if [ -n "$desktop_app" ]; then
+  VER_CLAUDE="$(defaults read "$desktop_app/Contents/Info" CFBundleShortVersionString 2>/dev/null)"
+  [ -n "$VER_CLAUDE" ] || VER_CLAUDE="Claude.app"
+  VER_CLAUDE="Claude Desktop $VER_CLAUDE"
+  ST_CLAUDE="✅"
+  NOTE_CLAUDE="พบแอปแล้ว / app found — ใช้แท็บ Code ไม่ต้องลง CLI / use the Code tab, CLI not required"
+  ok "$NOTE_CLAUDE ($VER_CLAUDE)"
+else
+  ST_CLAUDE="❌"
+  VER_CLAUDE="ไม่พบแอป / app not found"
+  NOTE_CLAUDE="ยังไม่พบ Claude.app — ติดตั้งแอป Desktop จาก https://code.claude.com/docs/en/desktop-quickstart ไม่ต้องลงคำสั่ง claude ใน Terminal"
+  warn "$NOTE_CLAUDE"
+fi
+
+# Optional terminal CLI. Off by default for Desktop-app students.
+# Enable only with:  SETUP_INSTALL_CLI=1 bash setup.sh
+if [ "${SETUP_INSTALL_CLI:-0}" = "1" ]; then
+  persist_local_bin
+  if cmd_exists claude; then
+    note "CLI มีอยู่แล้ว / CLI already present: $(claude --version 2>/dev/null | head -n 1)"
+  else
+    note "SETUP_INSTALL_CLI=1 — กำลังติดตั้ง CLI ทางการ / installing official CLI"
+    if curl -fsSL "$CLAUDE_INSTALL" | bash; then
+      persist_local_bin
+      hash -r 2>/dev/null
+      if cmd_exists claude; then
+        ok "ติดตั้ง CLI แล้ว / CLI installed: $(claude --version 2>/dev/null | head -n 1)"
+      else
+        warn "ติดตั้ง CLI แล้วแต่ยังหาคำสั่ง claude ไม่เจอใน PATH / CLI installed but not on PATH"
+      fi
+    else
+      warn "ติดตั้ง CLI ไม่สำเร็จ / CLI install failed — ดู https://code.claude.com/docs"
+    fi
+  fi
+elif cmd_exists claude; then
+  note "พบคำสั่ง claude ใน Terminal ด้วย (ทางเลือก) / optional CLI also present: $(claude --version 2>/dev/null | head -n 1)"
+else
+  note "ข้าม CLI ใน Terminal / skipping terminal CLI — ไม่จำเป็นถ้าใช้แอป Claude Desktop แท็บ Code / not required for the Desktop Code tab"
+fi
+
 
 # ============================================================
 # 5. HyperFrames skills
@@ -445,7 +475,7 @@ printf '%s\n' "--------------------------------------------------"
 printf '%-4s %-18s %s\n' "$ST_BREW" "Homebrew" "$VER_BREW"
 printf '%-4s %-18s %s\n' "$ST_NODE" "Node.js" "$VER_NODE"
 printf '%-4s %-18s %s\n' "$ST_FFMPEG" "FFmpeg" "$VER_FFMPEG"
-printf '%-4s %-18s %s\n' "$ST_CLAUDE" "Claude Code" "$VER_CLAUDE"
+printf '%-4s %-18s %s\n' "$ST_CLAUDE" "Claude Desktop" "$VER_CLAUDE"
 printf '%-4s %-18s %s\n' "$ST_SKILLS" "HyperFrames skills" "$VER_SKILLS"
 printf '%-4s %-18s %s\n' "$ST_WHISPER" "whisper-cpp" "$VER_WHISPER"
 printf '%-4s %-18s %s\n' "$ST_DOCTOR" "hyperframes doctor" "$VER_DOCTOR"
@@ -454,17 +484,19 @@ printf '%s\n' "--------------------------------------------------"
 if [ -n "$NOTE_BREW" ]; then note "Homebrew: $NOTE_BREW"; fi
 if [ -n "$NOTE_NODE" ]; then note "Node.js: $NOTE_NODE"; fi
 if [ -n "$NOTE_FFMPEG" ]; then note "FFmpeg: $NOTE_FFMPEG"; fi
-if [ -n "$NOTE_CLAUDE" ]; then note "Claude Code: $NOTE_CLAUDE"; fi
+if [ -n "$NOTE_CLAUDE" ]; then note "Claude Desktop: $NOTE_CLAUDE"; fi
 if [ -n "$NOTE_SKILLS" ]; then note "HyperFrames skills: $NOTE_SKILLS"; fi
 if [ -n "$NOTE_WHISPER" ]; then note "whisper-cpp: $NOTE_WHISPER"; fi
 if [ -n "$NOTE_DOCTOR" ]; then note "doctor: $NOTE_DOCTOR"; fi
 
 info ""
 info "ขั้นถัดไป / Next:"
-info "  1. เปิด Terminal ใหม่ถ้าเพิ่งติดตั้ง Homebrew หรือ Claude Code"
-info "     Open a new Terminal if you just installed Homebrew or Claude Code."
-info "  2. ล็อกอิน Claude เองด้วยคำสั่ง / Sign in to Claude yourself:"
-info "       claude"
+info "  1. ออกจากแอป Claude ให้หมด แล้วเปิดใหม่ (Cmd+Q แล้วเปิดอีกครั้ง)"
+info "     Quit Claude Desktop completely, then reopen it."
+info "  2. เปิดแท็บ Code เลือกโฟลเดอร์งาน แล้วพิมพ์ / ดูว่ามี /hyperframes"
+info "     Open the Code tab, pick your folder, type / and look for /hyperframes."
+info "  3. ลองส่ง / Try:"
+info "       /hyperframes ช่วยบอกหน่อยว่าตอนนี้มี skill ของ HyperFrames อะไรบ้าง"
 info ""
 
 if [ "$ST_BREW" = "✅" ] && [ "$ST_NODE" = "✅" ] && [ "$ST_FFMPEG" = "✅" ] && [ "$ST_WHISPER" = "✅" ] && [ "$ST_CLAUDE" = "✅" ] && [ "$ST_SKILLS" = "✅" ] && [ "$ST_DOCTOR" = "✅" ]; then
