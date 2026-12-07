@@ -105,12 +105,30 @@
 <div class="prop"><dt>Prompt</dt><dd>ข้อความที่เราพิมพ์สั่ง AI</dd></div>
 </dl></article>
 <article class="chapter" id="setup"><h2>บทที่ 1 เตรียมเครื่อง</h2><p>ทำบทนี้ครั้งเดียวต่อเครื่อง ตัวอย่างในบทเรียนใช้ Mac ส่วน Windows ใช้หลักเดียวกันแต่คำสั่งติดตั้งบางตัวต่างกัน</p>
+<aside class="callout callout--checks" role="note">
+<div class="callout__icon" aria-hidden="true">!</div>
+<p class="callout__lead">เช็คก่อนว่ามีหรือยัง</p>
+<div class="callout__body">
+<p>Mac ทุกเครื่อง รวมถึงเครื่องใหม่อย่าง MacBook Air M5 ไม่ได้ติดตั้ง Claude Code, Node.js, Homebrew หรือ FFmpeg มาให้จากโรงงาน ไม่ว่าจะเป็นรุ่นหรือชิปไหน คนที่เคยติดตั้งไว้ก่อนแล้วเท่านั้นที่ข้ามขั้นได้ เปิด Terminal แล้วรันคำสั่งเช็กทีละตัวด้านล่าง ถ้าคำสั่งขึ้นเลขเวอร์ชัน ให้ข้ามขั้นติดตั้งของอันนั้นได้เลย ถ้าขึ้นว่า <code>command not found</code> แสดงว่าเครื่องยังไม่มี ต้องติดตั้งในขั้นด้านล่าง</p>
+<p>เช็ก Claude Code</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>claude --version</code></pre></div>
+<p>เช็ก Node.js ต้องขึ้น v22.19 หรือสูงกว่า ถ้าต่ำกว่านี้ให้อัปเดต</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>node -v</code></pre></div>
+<p>เช็ก Homebrew</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>brew -v</code></pre></div>
+<p>เช็ก FFmpeg</p>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ffmpeg -version</code></pre></div>
+</div>
+</aside>
 <ol class="steps">
 <li><span class="step__n" aria-hidden="true">1</span><div><div class="step__title">ติดตั้ง Claude Code แล้วล็อกอิน</div><div class="step__detail">ดูวิธีที่ <a href="https://code.claude.com/docs" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs</a> ต้องมีแพ็กเกจ Claude ที่ใช้ Claude Code ได้ ทุกครั้งที่ AI จะรันคำสั่ง แอปจะถามก่อน ให้อ่านว่ามันจะทำอะไรแล้วค่อยกดอนุญาต</div></div></li>
-<li><span class="step__n" aria-hidden="true">2</span><div><div class="step__title">ติดตั้ง Node.js เวอร์ชัน 22.19 ขึ้นไป (มาพร้อม npm)</div><div class="step__detail">ดาวน์โหลดที่ <a href="https://nodejs.org" rel="noopener noreferrer" target="_blank">https://nodejs.org</a> แล้วเช็กด้วย <code>node -v</code> ต้องขึ้น v22.19 หรือสูงกว่า</div></div></li>
-<li><span class="step__n" aria-hidden="true">3</span><div><div class="step__title">ติดตั้ง FFmpeg</div><div class="step__detail">ใช้สำหรับ render MP4 บน Mac พิมพ์ <code>brew install ffmpeg</code> (ต้องมี Homebrew) หรือดูตัวติดตั้งอื่นที่ <a href="https://ffmpeg.org/download.html" rel="noopener noreferrer" target="_blank">https://ffmpeg.org/download.html</a></div></div></li>
-<li><span class="step__n" aria-hidden="true">4</span><div><div class="step__title">ติดตั้ง Claude in Chrome (ใช้ในบทที่ 7)</div><div class="step__detail">ส่วนเสริมของ Chrome ให้ AI เปิดดูคลิปตัวอย่างบนเว็บได้ ล็อกอินบัญชี Claude เดียวกัน ดูที่ <a href="https://claude.ai/chrome" rel="noopener noreferrer" target="_blank">https://claude.ai/chrome</a></div></div></li>
-<li><span class="step__n" aria-hidden="true">5</span><div><div class="step__title">เช็กความพร้อมด้วย doctor</div><div class="step__detail">พิมพ์ <code>npx hyperframes doctor</code> ใน Terminal มันจะรายงานสิ่งที่ขาด เช่น FFmpeg หรือ Node เวอร์ชันเก่า แก้ตามที่มันบอกจนผ่าน</div></div></li>
+<li><span class="step__n" aria-hidden="true">2</span><div><div class="step__title">ติดตั้ง Node.js เวอร์ชัน 22.19 ขึ้นไป (มาพร้อม npm)</div><div class="step__detail">ดาวน์โหลดที่ <a href="https://nodejs.org" rel="noopener noreferrer" target="_blank">https://nodejs.org</a> แล้วเช็กด้วย <code>node -v</code> ต้องขึ้น v22.19 หรือสูงกว่า ถ้าติดตั้ง Homebrew แล้ว จะใช้ <code>brew install node</code> ก็ได้ แต่ต้องเช็กเวอร์ชันให้ครบตามนี้ ถ้าต่ำกว่า v22.19 ให้อัปเดต</div></div></li>
+<li><span class="step__n" aria-hidden="true">3</span><div><div class="step__title">ติดตั้ง Homebrew</div><div class="step__detail">Homebrew ใช้ติดตั้งโปรแกรมจากคำสั่งบน Mac ดูวิธีล่าสุดที่ <a href="https://brew.sh" rel="noopener noreferrer" target="_blank">https://brew.sh</a> เปิด Terminal แล้ววางคำสั่งนี้ตามที่เว็บทางการระบุ:</div>
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">คำสั่ง</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</code></pre></div>
+<div class="step__detail">หลังติดตั้งบนเครื่อง Apple Silicon ให้ทำตามบรรทัด &quot;Next steps&quot; ที่ตัวติดตั้งพิมพ์ขึ้นมา เพื่อเพิ่ม brew เข้า PATH แล้วเปิด Terminal ใหม่ จากนั้นเช็กด้วย <code>brew -v</code></div></div></li>
+<li><span class="step__n" aria-hidden="true">4</span><div><div class="step__title">ติดตั้ง FFmpeg</div><div class="step__detail">ใช้สำหรับ render MP4 บน Mac พิมพ์ <code>brew install ffmpeg</code> (ต้องมี Homebrew) หรือดูตัวติดตั้งอื่นที่ <a href="https://ffmpeg.org/download.html" rel="noopener noreferrer" target="_blank">https://ffmpeg.org/download.html</a></div></div></li>
+<li><span class="step__n" aria-hidden="true">5</span><div><div class="step__title">ติดตั้ง Claude in Chrome (ใช้ในบทที่ 7)</div><div class="step__detail">ส่วนเสริมของ Chrome ให้ AI เปิดดูคลิปตัวอย่างบนเว็บได้ ล็อกอินบัญชี Claude เดียวกัน ดูที่ <a href="https://claude.ai/chrome" rel="noopener noreferrer" target="_blank">https://claude.ai/chrome</a></div></div></li>
+<li><span class="step__n" aria-hidden="true">6</span><div><div class="step__title">เช็กความพร้อมด้วย doctor</div><div class="step__detail">พิมพ์ <code>npx hyperframes doctor</code> ใน Terminal มันจะรายงานสิ่งที่ขาด เช่น FFmpeg หรือ Node เวอร์ชันเก่า แก้ตามที่มันบอกจนผ่าน</div></div></li>
 </ol>
 <p>เรื่องการถอดเสียง (บทที่ 5) ไม่ต้องติดตั้งเองตอนนี้ เราจะสั่งให้ AI ติดตั้งและเลือกโมเดลให้ หรือใช้คำสั่งถอดเสียงที่มากับ HyperFrames</p>
 <p>แบบฝึกบทที่ 1: รัน <code>npx hyperframes doctor</code> ให้ผ่านทุกข้อ แล้วถ่ายภาพหน้าจอเก็บไว้</p></article>

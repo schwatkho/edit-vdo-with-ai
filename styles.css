@@ -593,3 +593,13 @@ html.light .foot-logo-white { display: none; }
   .hero__mascot { animation: none; }
   .link-card { transition: none; }
 }
+
+/* Callout with check commands in บทที่ 1 */
+.callout--checks { align-items: start; }
+.callout--checks .callout__body { grid-column: 2; min-width: 0; }
+.callout--checks .callout__body > p { margin: 0 0 8px; }
+.callout--checks .codeblock { margin: 0 0 14px; }
+.callout--checks .codeblock:last-child { margin-bottom: 0; }
+.callout--checks .codeblock pre { max-height: none; padding: 12px 14px; }
+.steps .codeblock { margin: 10px 0 12px; }
+.steps .codeblock pre { max-height: none; padding: 12px 14px; }
