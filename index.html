@@ -63,6 +63,7 @@
     <nav id="toc" class="toc" aria-label="สารบัญ"><h2>สารบัญ</h2><ol>
 <li><a href="#intro">จากศูนย์ถึงสไตล์ของตัวเอง</a></li>
 <li><a href="#setup">บทที่ 1 เตรียมเครื่อง</a></li>
+<li class="depth-1"><a href="#chrome">ติดตั้ง Claude in Chrome</a></li>
 <li><a href="#skills">บทที่ 2 ติดตั้ง HyperFrames และ skill</a></li>
 <li class="depth-1"><a href="#ready">เช็คความพร้อมของเครื่อง</a></li>
 <li><a href="#drive">บทที่ 3 เตรียมคลิปใน Google Drive</a></li>
@@ -194,7 +195,37 @@
 </details>
 </div>
 <p>เรื่องการถอดเสียง (บทที่ 5) ไม่ต้องติดตั้งเองตอนนี้ เราจะสั่งให้ AI ติดตั้งและเลือกโมเดลให้ หรือใช้คำสั่งถอดเสียงที่มากับ HyperFrames</p>
-<p>ส่วนเสริม <strong>Claude in Chrome</strong> ใช้ในบทที่ 7 ติดตั้งได้ที่ <a href="https://claude.ai/chrome" rel="noopener noreferrer" target="_blank">https://claude.ai/chrome</a> แล้วล็อกอินบัญชี Claude เดียวกัน</p>
+<div class="recommend" id="chrome">
+<p class="recommend__badge">ทำต่อจากขั้นด้านบน ก่อนเริ่มคลาส</p>
+<h3 class="recommend__title">ติดตั้ง Claude in Chrome</h3>
+<p><strong>Claude in Chrome</strong> คือส่วนเสริมของ Google Chrome ที่ให้ Claude อ่านหน้าเว็บ คลิก และพิมพ์แทนเราได้ คลาสนี้ใช้ในบทที่ 7 ตอนให้ Claude เปิดดูคลิปตัวอย่างบนเว็บ ติดตั้งครั้งเดียวต่อเครื่อง</p>
+<div class="callout-inline"><strong>สิ่งที่ต้องมี</strong> เบราว์เซอร์ <strong>Google Chrome</strong> (เอกสารของ Anthropic ระบุว่ายังไม่รองรับเบราว์เซอร์ Chromium ตัวอื่นและมือถือ) และบัญชี Claude แบบเสียเงิน <strong>Pro ขึ้นไป</strong> บัญชีเดียวกับที่ล็อกอินในแอป Claude Desktop ตามเอกสารของ Anthropic แผนที่ใช้ได้คือ Pro, Max, Ultra, Team และ Enterprise ถ้าใช้บัญชีองค์กร (Team หรือ Enterprise) ผู้ดูแลระบบอาจปิดหรือจำกัดเว็บที่ใช้ได้</div>
+<div class="setup-guide">
+<h3>วิธีทำทีละขั้น</h3>
+<figure class="demo-video">
+<video controls playsinline preload="metadata" poster="demo/claude-in-chrome-demo-poster.jpg" width="1920" height="1080">
+<source src="demo/claude-in-chrome-demo.mp4" type="video/mp4">
+เบราว์เซอร์นี้เล่นวิดีโอไม่ได้ ดาวน์โหลดไฟล์ได้ที่ <a href="demo/claude-in-chrome-demo.mp4">demo/claude-in-chrome-demo.mp4</a>
+</video>
+<figcaption>วิดีโอตัวอย่างการติดตั้ง Claude in Chrome ตั้งแต่เปิด Chrome Web Store จนถึงเชื่อมกับ Claude Desktop (ภาพจำลองด้วยกราฟิก ไม่ใช่การอัดหน้าจอจริง หน้าตาจริงของ Chrome และข้อความขอสิทธิ์อาจต่างจากในคลิป คำตอบของ Claude เป็นตัวอย่าง) ความยาว 1 นาที 26 วินาที ไม่มีเสียง</figcaption>
+</figure>
+<ol class="steps guide-steps">
+<li><span class="step__n" aria-hidden="true">1</span><div><div class="step__title">เปิด Google Chrome แล้วเข้าหน้าติดตั้ง</div><div class="step__detail">ใน Chrome เปิดลิงก์ <a href="https://claude.com/chrome" rel="noopener noreferrer" target="_blank">claude.com/chrome</a> แล้วกดปุ่ม <strong>Add to Chrome</strong> จะพาไปหน้า Chrome Web Store ของส่วนเสริมชื่อ <strong>Claude</strong> หรือเปิดหน้านั้นตรงๆ ได้ที่ <a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" rel="noopener noreferrer" target="_blank">Chrome Web Store</a> แนะนำให้เข้าจากลิงก์ทางการเหล่านี้ เพื่อกันติดตั้งส่วนเสริมที่ชื่อคล้ายกันผิดตัว</div></div></li>
+<li><span class="step__n" aria-hidden="true">2</span><div><div class="step__title">กด Add to Chrome แล้วยืนยันสิทธิ์</div><div class="step__detail">กด <strong>Add to Chrome</strong> ในหน้า Chrome Web Store Chrome จะเด้งหน้าต่างถามสิทธิ์ ให้อ่านให้ครบแล้วกดยืนยันเพิ่มส่วนขยาย ตามเอกสารของ Anthropic ส่วนเสริมนี้ขอสิทธิ์ เช่น แสดงเป็นแผงด้านข้าง อ่านข้อความบนหน้าเว็บ และควบคุมเบราว์เซอร์ (คลิก พิมพ์ จับภาพหน้าจอ) เมื่อเราสั่งงาน เพราะเป็นสิ่งที่ทำให้ Claude ทำงานแทนเราได้ ข้อความขอสิทธิ์จริงเป็นของ Chrome อาจต่างจากในคลิป</div></div></li>
+<li><span class="step__n" aria-hidden="true">3</span><div><div class="step__title">ปักหมุดไอคอนไว้บนแถบ</div><div class="step__detail">กดไอคอนรูป <strong>จิ๊กซอว์</strong> (Extensions) ที่มุมขวาบนของ Chrome แล้วกดรูป <strong>หมุด</strong> ข้างคำว่า Claude ไอคอน Claude จะขึ้นอยู่บนแถบเครื่องมือตลอด</div></div></li>
+<li><span class="step__n" aria-hidden="true">4</span><div><div class="step__title">ล็อกอินด้วยบัญชี Claude เดียวกับแอป</div><div class="step__detail">คลิกไอคอน Claude เพื่อเปิดแผงด้านข้าง ถ้ามันให้ลงชื่อเข้าใช้ ให้ใช้บัญชี Claude <strong>บัญชีเดียวกับที่ล็อกอินในแอป Claude Desktop</strong> ถ้าสองที่ใช้คนละบัญชี การเชื่อมต่อในขั้นที่ 6 จะไม่ติด</div></div></li>
+<li><span class="step__n" aria-hidden="true">5</span><div><div class="step__title">ทดสอบในแผงด้านข้าง</div><div class="step__detail">เปิดเว็บที่ไว้ใจได้ เช่นหน้าเว็บคลาสนี้เอง คลิกไอคอน Claude แล้วพิมพ์ในช่องแชทของแผงด้านข้าง:
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์ทดสอบ</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>สรุปหน้านี้ให้หน่อย เป็น 3 ข้อสั้นๆ</code></pre></div>
+<strong>สำเร็จหน้าตาเป็นอย่างไร:</strong> Claude ตอบเป็นสรุปสั้นๆ ของหน้าที่เปิดอยู่ในแผงด้านข้าง ถ้า Claude ถามขออนุญาตก่อนทำต่อ ให้อ่านแล้วเลือกอนุญาตเป็นครั้งๆ ไป</div></div></li>
+<li><span class="step__n" aria-hidden="true">6</span><div><div class="step__title">เชื่อมกับแอป Claude Desktop</div><div class="step__detail">ตามเอกสารของ Anthropic ให้ทำใน Claude Desktop: คลิกชื่อหรืออักษรย่อบัญชีที่มุมล่างซ้าย เลือก <strong>Settings</strong> ไปที่ <strong>Customize</strong> แล้วเลือก <strong>Connectors</strong> หา <strong>Claude in Chrome</strong> กด <strong>Configure</strong> แล้วเปิดสวิตช์ (ถ้ายังไม่ได้ลงส่วนเสริมจะให้ลงก่อน) จากนั้นในแชทจะมี Claude in Chrome อยู่ในเมนู <strong>Connectors</strong> ซึ่งปิดอยู่เป็นค่าเริ่มต้น ต้องกดเปิดเองทุกครั้งที่เริ่มแชทใหม่ และต้องเปิด Chrome ค้างไว้ตอนใช้งาน ชื่อเมนูอาจเปลี่ยนตามเวอร์ชันแอป ถ้าหาไม่เจอให้ถามผู้สอน</div></div></li>
+<li><span class="step__n" aria-hidden="true">7</span><div><div class="step__title">ทดสอบการเชื่อมต่อจาก Claude Desktop</div><div class="step__detail">เปิดแชทใน Claude Desktop เปิดสวิตช์ Claude in Chrome ในเมนู Connectors แล้วพิมพ์:
+<div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์ทดสอบ</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>เปิด https://schwatkho.github.io/edit-vdo-with-ai/ ใน Chrome แล้วบอกชื่อบทที่ 1 ถึงบทที่ 3</code></pre></div>
+<strong>สำเร็จหน้าตาเป็นอย่างไร:</strong> Chrome เปิดหน้าเว็บขึ้นมาให้เห็น (Claude จะจัดแท็บที่มันเปิดไว้เป็นกลุ่มแยก) แล้ว Claude ตอบชื่อบทกลับมาในแอป ถ้าไม่เชื่อมติด ให้เช็กว่าล็อกอินบัญชีเดียวกันทั้งสองที่ แล้วปิดเปิด Chrome ใหม่ ก่อนลองอีกครั้ง</div></div></li>
+</ol>
+<div class="callout-inline callout-inline--warn"><strong>ความปลอดภัย</strong> Claude in Chrome คลิกและพิมพ์แทนเราในเว็บที่ล็อกอินไว้ได้ ตามเอกสารของ Anthropic ยังมีความเสี่ยงจากข้อความที่ซ่อนอยู่ในหน้าเว็บหรืออีเมลที่หลอกให้ Claude ทำสิ่งที่เราไม่ได้สั่ง จึงควร: ใช้กับเว็บที่ไว้ใจเท่านั้น อ่านสิ่งที่ Claude ขออนุญาตก่อนกดอนุญาตทุกครั้ง โดยเฉพาะเว็บที่ไม่คุ้น อย่าเปิดแผงด้านข้างในหน้าที่มีข้อมูลลับ (ธนาคาร สุขภาพ เอกสารสัญญา) แนะนำให้ใช้โปรไฟล์ Chrome แยกที่ไม่ล็อกอินบัญชีสำคัญ และถ้า Claude เริ่มพูดเรื่องที่ไม่เกี่ยวหรือเปิดเว็บที่ไม่ได้สั่ง ให้หยุดงานทันที</div>
+<p class="muted-note">หมายเหตุ: Claude in Chrome ยังอัปเดตอยู่เรื่อยๆ เอกสารของ Anthropic ระบุว่าแผงด้านข้างบางส่วนทยอยปล่อยให้แต่ละแผนไม่พร้อมกัน หน้าตาและชื่อเมนูจึงอาจต่างจากในคลิป ตรวจข้อมูลล่าสุดที่ <a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" rel="noopener noreferrer" target="_blank">Get started with Claude in Chrome</a></p>
+</div>
+</div>
 <p>แบบฝึกบทที่ 1: รัน <code>npx hyperframes doctor</code> ให้ผ่านทุกข้อ แล้วถ่ายภาพหน้าจอเก็บไว้</p></article>
 <article class="chapter" id="skills"><h2>บทที่ 2 ติดตั้ง HyperFrames และ skill</h2><p>HyperFrames ไม่ต้องติดตั้งเป็นโปรแกรม รันผ่านคำสั่ง <code>npx hyperframes ...</code> และ Node.js จะโหลดตัวล่าสุดให้เองตอนใช้ครั้งแรก แต่ skill ของมันต้องติดตั้งเพิ่ม ถ้าไม่มี skill AI จะไม่รู้กติกาที่ถูกต้องของ HyperFrames และต้องเดาเอาเอง</p>
 <p>ตัวอย่างจริง: ตอนทำคลิปเวอร์ชันสอง เครื่องยังไม่มี skill <code>/media-use</code> AI เลยปรับสีด้วยการเขียนโค้ด CSS เอง ซึ่งไม่ใช่วิธีที่ HyperFrames แนะนำ พอติดตั้ง skill แล้วสั่งใหม่ AI ใช้ preset มาตรฐาน และปรับต่อใน editor ได้</p>
@@ -321,7 +352,7 @@ claude plugin install hyperframes@hyperframes</code></pre></div>
 <li><code>npx hyperframes render</code> สร้างไฟล์ MP4</li>
 </ul></section>
 <section class="subchapter"><h3>7.2 เวอร์ชัน 2 จากคลิปตัวอย่าง (reference)</h3><p>วิธีที่ได้ผลคือเอาคลิปที่ชอบมาเป็นตัวอย่าง ให้ AI ดูแล้วสรุปเป็นกฎสไตล์ (ขนาดตัวอักษร จังหวะ สี การวางตำแหน่ง) แล้วเอาหลักการมาใช้กับเนื้อหาของเรา ไม่ใช่ลอกคลิปเขาทั้งดุ้น</p>
-<p>ก่อนเริ่มต้องเปิด Claude in Chrome ให้พร้อม (บทที่ 1) แล้วสั่งว่า:</p>
+<p>ก่อนเริ่มต้องเปิด Claude in Chrome ให้พร้อม (<a href="#chrome">ติดตั้งในบทที่ 1</a>) แล้วสั่งว่า:</p>
 <div class="codeblock"><div class="codeblock__bar"><span class="codeblock__label">พรอมต์</span><button type="button" class="copy-btn">คัดลอก</button></div><pre><code>ใช้ chrome extension เปิดดูคลิปนี้
 [ลิงก์ YouTube ของคลิปตัวอย่าง]
 แล้วใช้เป็น ref ในการวาง text กับ edit
@@ -468,6 +499,12 @@ description: ตัดวิดีโออธิบายเหตุการ�
 <li><a href="https://code.claude.com/docs/en/skills" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs/en/skills</a></li>
 <li><a href="https://support.google.com/drive/answer/2375012" rel="noopener noreferrer" target="_blank">https://support.google.com/drive/answer/2375012</a></li>
 <li><a href="https://support.google.com/drive/answer/16631477" rel="noopener noreferrer" target="_blank">https://support.google.com/drive/answer/16631477</a></li>
+<li><a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome</a></li>
+<li><a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely</a></li>
+<li><a href="https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide" rel="noopener noreferrer" target="_blank">https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide</a></li>
+<li><a href="https://claude.com/chrome" rel="noopener noreferrer" target="_blank">https://claude.com/chrome</a></li>
+<li><a href="https://claude.com/resources/articles/claude-in-chrome-generally-available" rel="noopener noreferrer" target="_blank">https://claude.com/resources/articles/claude-in-chrome-generally-available</a></li>
+<li><a href="https://code.claude.com/docs/en/chrome" rel="noopener noreferrer" target="_blank">https://code.claude.com/docs/en/chrome</a></li>
     </ol>
   </section>
 
