@@ -673,3 +673,76 @@ html.light .foot-logo-white { display: none; }
 .fallback-details > summary:hover { color: var(--t); }
 
 .codeblock pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; border-radius: 0; }
+
+/* Glossary: ศัพท์ต้องรู้ในบทนี้ */
+.glossary {
+  margin: 0 0 24px;
+  background: var(--surface-cream);
+  border: 1px solid color-mix(in srgb, var(--v) 22%, var(--bd));
+  border-radius: var(--r-lg);
+  padding: 2px 16px 14px;
+}
+.glossary > summary {
+  cursor: pointer;
+  font-family: var(--font-sub);
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--t1);
+  padding: 12px 0 10px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.glossary > summary::-webkit-details-marker { display: none; }
+.glossary > summary::before {
+  content: "▾";
+  color: var(--v);
+  font-size: .9em;
+  line-height: 1;
+  width: 1em;
+  flex: none;
+}
+.glossary:not([open]) > summary::before { content: "▸"; }
+.glossary:not([open]) { padding-bottom: 2px; }
+.glossary > summary:hover { color: var(--v); }
+.glossary__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+.glossary__item {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--s1);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-md, 12px);
+}
+.glossary__item dt {
+  font-family: var(--font-sub);
+  font-weight: 700;
+  font-size: .95rem;
+  line-height: 1.35;
+  color: var(--t1);
+  margin: 0 0 6px;
+}
+.glossary__reading {
+  font-weight: 500;
+  font-size: .86em;
+  color: var(--v);
+  letter-spacing: 0;
+}
+.glossary__item dd {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.glossary__item dd > code { font-size: .86em; }
+@media (max-width: 960px) {
+  .glossary { padding: 2px 12px 12px; }
+  .glossary__list { grid-template-columns: 1fr; }
+}
+
